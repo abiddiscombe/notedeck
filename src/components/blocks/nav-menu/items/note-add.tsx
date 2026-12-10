@@ -2,7 +2,7 @@ import { PlusIcon } from "lucide-react";
 
 import { Button } from "#components/elements/button";
 import { Icon } from "#components/elements/icon";
-import * as services from "#database/services";
+import * as services from "#data/services.ts";
 
 export const NoteAdd = () => {
   const createNewNote = () => {

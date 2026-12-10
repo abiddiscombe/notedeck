@@ -2,15 +2,15 @@ import { useEffect, useId, useRef, useState } from "react";
 import Draggable, { DraggableData, DraggableEvent } from "react-draggable";
 import { twMerge } from "tailwind-merge";
 
-import { type NoteItem } from "#database/models";
-import * as services from "#database/services";
+import type { Note as _Note } from "#data/models.ts";
+import * as services from "#data/services.ts";
 import { themes } from "#utilities/themes";
 
 import { NoteMenu } from "./note-menu";
 
 export const Note = (
   p: React.HTMLAttributes<HTMLElement> & {
-    noteData: NoteItem;
+    noteData: _Note;
     useOpaqueNotes?: boolean;
   },
 ) => {

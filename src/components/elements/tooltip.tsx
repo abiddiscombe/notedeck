@@ -14,7 +14,7 @@ export const Tooltip = ({ ...passthrough }: React.ComponentProps<typeof _Tooltip
 export const TooltipTrigger = ({
   ...passthrough
 }: Omit<React.ComponentProps<typeof _Tooltip.Trigger>, "asChild">) => {
-  return <_Tooltip.Trigger asChild={true} {...passthrough} />;
+  return <_Tooltip.Trigger asChild {...passthrough} />;
 };
 
 const cvaTooltipContent = cva([

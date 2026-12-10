@@ -5,7 +5,7 @@ import { twMerge } from "tailwind-merge";
 import { Button } from "#components/elements/button";
 import { Icon } from "#components/elements/icon";
 import { Tooltip, TooltipContent, TooltipTrigger } from "#components/elements/tooltip";
-import * as services from "#database/services";
+import * as services from "#data/services.ts";
 
 import { Note } from "../note/note";
 

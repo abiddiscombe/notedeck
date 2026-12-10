@@ -1,13 +1,13 @@
 import { Dexie, Table } from "dexie";
 
-import { type NoteItem } from "./models";
+import { type Note } from "./models";
 
 enum TABLE_NAMES {
   Notes = "notes",
 }
 
 export class MySubClassedDexie extends Dexie {
-  notes!: Table<NoteItem>;
+  notes!: Table<Note>;
 
   constructor() {
     super("notedeck-db");
@@ -57,7 +57,7 @@ export class MySubClassedDexie extends Dexie {
   }
 }
 
-const db = new MySubClassedDexie();
+const client = new MySubClassedDexie();
 
-export default db;
+export default client;
 export { TABLE_NAMES };

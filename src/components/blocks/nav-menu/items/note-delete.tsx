@@ -6,7 +6,7 @@ import { Dialog, DialogContent, DialogOverlay } from "#components/elements/dialo
 import { Icon } from "#components/elements/icon";
 import { Toolset } from "#components/elements/toolset";
 import { Tooltip, TooltipContent, TooltipTrigger } from "#components/elements/tooltip";
-import * as services from "#database/services";
+import * as services from "#data/services.ts";
 
 export const NoteDelete = () => {
   const [showModal, setShowModal] = useState(false);
