@@ -2,4 +2,4 @@
 "notedeck": patch
 ---
 
-Upgrades application dependencies.
+Updates application dependencies.
