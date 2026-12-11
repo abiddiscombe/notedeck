@@ -5,12 +5,12 @@ import { useMemo } from "react";
 import { useFilePicker } from "use-file-picker";
 import { FileSizeValidator } from "use-file-picker/validators";
 
-import { Button } from "#components/elements/button";
-import { Dialog, DialogContent, DialogOverlay } from "#components/elements/dialog";
-import { Icon } from "#components/elements/icon";
-import { Toolset } from "#components/elements/toolset";
-import * as services from "#data/services.ts";
-import { type BackupObject, createBackup, restoreBackup, unpackBackup } from "#utilities/backup";
+import { Button } from "#/components/elements/button";
+import { Dialog, DialogContent, DialogOverlay } from "#/components/elements/dialog";
+import { Icon } from "#/components/elements/icon";
+import { Toolset } from "#/components/elements/toolset";
+import * as services from "#/data/services.ts";
+import { type BackupObject, createBackup, restoreBackup, unpackBackup } from "#/utilities/backup";
 
 type BackupResult =
   | { status: "none" }

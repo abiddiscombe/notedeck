@@ -1,11 +1,11 @@
 import { CheckIcon, CodeIcon, CopyIcon, EllipsisIcon, TrashIcon } from "lucide-react";
 
-import { Button } from "#components/elements/button";
-import { Icon } from "#components/elements/icon";
-import { Popover, PopoverContent, PopoverTrigger } from "#components/elements/popover";
-import type { Note } from "#data/models.ts";
-import * as services from "#data/services.ts";
-import { themes } from "#utilities/themes";
+import { Button } from "#/components/elements/button";
+import { Icon } from "#/components/elements/icon";
+import { Popover, PopoverContent, PopoverTrigger } from "#/components/elements/popover";
+import type { Note } from "#/data/models.ts";
+import * as services from "#/data/services.ts";
+import { themes } from "#/utilities/themes";
 
 import { NoteMenuTheme } from "./note-menu-theme";
 

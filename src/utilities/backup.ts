@@ -1,4 +1,4 @@
-import type { Note } from "#data/models.ts";
+import type { Note } from "#/data/models.ts";
 
 import * as services from "../data/services";
 
