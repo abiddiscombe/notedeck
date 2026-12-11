@@ -1,6 +1,6 @@
 import { useLiveQuery } from "dexie-react-hooks";
 import saveAs from "file-saver";
-import { DownloadIcon, PackageCheckIcon, UploadIcon } from "lucide-react";
+import { DownloadIcon, PackageCheckIcon, RotateCcwClockIcon } from "lucide-react";
 import { useMemo } from "react";
 import { useFilePicker } from "use-file-picker";
 import { FileSizeValidator } from "use-file-picker/validators";
@@ -96,17 +96,17 @@ export const SettingsPanelBackup = ({ closeHostDialog }: { closeHostDialog: () =
           disabled={!notes?.length}
           onClick={handleDownloadBackup}
         >
-          Download Backup
+          New Backup
         </Button>
         <Button
           icon={
             <Icon>
-              <UploadIcon />
+              <RotateCcwClockIcon />
             </Icon>
           }
           onClick={handleSelectBackupFile}
         >
-          Restore Existing Backup
+          Restore Existing
         </Button>
       </Toolset>
       {backupResult.status === "empty" && (
@@ -123,20 +123,14 @@ export const SettingsPanelBackup = ({ closeHostDialog }: { closeHostDialog: () =
       {backupResult.status === "ready" && (
         <Dialog open onOpenChange={(open) => !open && clear()}>
           <DialogOverlay />
-          <DialogContent align="center" title="Restore Backup File">
-            <h2 className="mb-4 text-lg">Restore Notes from Backup</h2>
-            <div className="mb-4 overflow-hidden rounded bg-base-100 px-2 py-1 font-mono text-xs text-ellipsis text-base-700 dark:bg-base-700 dark:text-base-200">
-              <code>{filesContent[0].name}</code>
+          <DialogContent align="center" title="Restore Backup File" className="*:min-w-lg">
+            <h2 className="mb-4 text-lg">Confirm Restore</h2>
+            <div className="mb-4 overflow-hidden rounded bg-base-100 px-4 py-2 font-mono text-xs text-ellipsis text-base-700 dark:bg-base-700 dark:text-base-200">
+              {filesContent[0].name}
             </div>
             <p className="mb-2">
-              The selected backup file contains {backupResult.data.content.notes.length} notes and
-              was created on the{" "}
-              {new Date(backupResult.data.timestamp).toLocaleDateString("en-gb", {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              })}
-              .
+              The provided backup file contains {backupResult.data.content.notes.length} note
+              {backupResult.data.content.notes.length === 1 ? "" : "s"}.
             </p>
             <p className="mb-4">Restoring this backup will erase all existing notes.</p>
             <Toolset className="mt-8">
