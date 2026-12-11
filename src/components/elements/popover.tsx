@@ -24,7 +24,7 @@ export const PopoverContent = ({
   ...passthrough
 }: React.ComponentProps<typeof _Popover.Content> & VariantProps<typeof cvaPopoverContent>) => {
   return (
-    <_Popover.Content asChild={true} {...passthrough}>
+    <_Popover.Content asChild {...passthrough}>
       <Surface asChild={asChild} className={twMerge(cvaPopoverContent({ className }))}>
         {children}
       </Surface>

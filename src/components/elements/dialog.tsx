@@ -66,7 +66,7 @@ export const DialogContent = ({
       className={twMerge(cvaDialogContent({ align, className }))}
       aria-describedby={undefined}
     >
-      <_VisuallyHidden.Root asChild={true}>
+      <_VisuallyHidden.Root asChild>
         <_Dialog.Title>{title}</_Dialog.Title>
       </_VisuallyHidden.Root>
       <Surface {...passthrough} />

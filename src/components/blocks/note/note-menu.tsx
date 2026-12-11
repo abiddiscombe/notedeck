@@ -1,17 +1,17 @@
 import { CheckIcon, CodeIcon, CopyIcon, EllipsisIcon, TrashIcon } from "lucide-react";
 
-import { Button } from "#components/elements/button";
-import { Icon } from "#components/elements/icon";
-import { Popover, PopoverContent, PopoverTrigger } from "#components/elements/popover";
-import { type ModifiableNoteItem, type NoteItem } from "#database/models";
-import * as services from "#database/services";
-import { themes } from "#utilities/themes";
+import { Button } from "#/components/elements/button";
+import { Icon } from "#/components/elements/icon";
+import { Popover, PopoverContent, PopoverTrigger } from "#/components/elements/popover";
+import type { Note } from "#/data/models.ts";
+import * as services from "#/data/services.ts";
+import { themes } from "#/utilities/themes";
 
 import { NoteMenuTheme } from "./note-menu-theme";
 
 export const NoteMenu = (
   p: React.HTMLAttributes<HTMLDivElement> & {
-    noteData: NoteItem;
+    noteData: Note;
     handleBringForwards: VoidFunction;
   },
 ) => {
@@ -19,7 +19,7 @@ export const NoteMenu = (
     void services.notes.deleteOne(p.noteData.id);
   };
 
-  const handleNoteModify = (updates: ModifiableNoteItem) => {
+  const handleNoteModify = (updates: Partial<Omit<Note, "id">>) => {
     void services.notes.updateOne(p.noteData.id, {
       ...p.noteData,
       ...updates,

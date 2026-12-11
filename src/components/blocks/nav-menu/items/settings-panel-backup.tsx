@@ -1,56 +1,49 @@
 import { useLiveQuery } from "dexie-react-hooks";
 import saveAs from "file-saver";
-import { DownloadIcon, PackageCheckIcon, UploadIcon } from "lucide-react";
-import { useEffect, useState } from "react";
+import { DownloadIcon, PackageCheckIcon, RotateCcwClockIcon } from "lucide-react";
+import { useMemo } from "react";
 import { useFilePicker } from "use-file-picker";
 import { FileSizeValidator } from "use-file-picker/validators";
 
-import { Button } from "#components/elements/button";
-import { Dialog, DialogContent, DialogOverlay } from "#components/elements/dialog";
-import { Icon } from "#components/elements/icon";
-import { Toolset } from "#components/elements/toolset";
-import * as services from "#database/services";
-import { BackupObject, createBackup, restoreBackup, unpackBackup } from "#utilities/backup";
+import { Button } from "#/components/elements/button";
+import { Dialog, DialogContent, DialogOverlay } from "#/components/elements/dialog";
+import { Icon } from "#/components/elements/icon";
+import { Toolset } from "#/components/elements/toolset";
+import * as services from "#/data/services.ts";
+import { type BackupObject, createBackup, restoreBackup, unpackBackup } from "#/utilities/backup";
+
+type BackupResult =
+  | { status: "none" }
+  | { status: "empty" }
+  | { status: "error" }
+  | { status: "ready"; data: BackupObject };
 
 export const SettingsPanelBackup = ({ closeHostDialog }: { closeHostDialog: () => void }) => {
   const notes = useLiveQuery(() => services.notes.getAll());
-  const [backupData, setBackupData] = useState<BackupObject>();
-  const [errorEmptyFile, setErrorEmptyFile] = useState<boolean>(false);
-  const [errorCorruptedFile, setErrorCorruptedFile] = useState<boolean>(false);
 
-  const { openFilePicker, filesContent } = useFilePicker({
+  const { clear, openFilePicker, filesContent } = useFilePicker({
     multiple: false,
     accept: ".json",
     validators: [new FileSizeValidator({ maxFileSize: 1000000 })],
   });
 
-  useEffect(() => {
-    if (filesContent.length) {
-      /**
-       * A file has been loaded and we
-       * can process it / check for issues.
-       */
+  const backupResult = useMemo<BackupResult>(() => {
+    if (!filesContent.length) {
+      return { status: "none" };
+    }
 
-      try {
-        const _backupData = unpackBackup(filesContent[0].content);
+    try {
+      const data = unpackBackup(filesContent[0].content) as BackupObject;
 
-        if (_backupData.content.notes.length === 0) {
-          setErrorEmptyFile(true);
-          return;
-        }
-
-        setBackupData(_backupData);
-      } catch {
-        setErrorCorruptedFile(true);
+      if (!data.content.notes.length) {
+        return { status: "empty" };
       }
+
+      return { status: "ready", data };
+    } catch {
+      return { status: "error" };
     }
   }, [filesContent]);
-
-  const handleTeardown = () => {
-    setBackupData(undefined);
-    setErrorEmptyFile(false);
-    setErrorCorruptedFile(false);
-  };
 
   const handleDownloadBackup = async () => {
     const date = new Date();
@@ -66,16 +59,16 @@ export const SettingsPanelBackup = ({ closeHostDialog }: { closeHostDialog: () =
   };
 
   const handleSelectBackupFile = () => {
-    handleTeardown();
+    clear();
     openFilePicker();
   };
 
   const handleRestoreBackupFile = async () => {
-    if (!backupData) {
+    if (backupResult.status !== "ready") {
       return;
     }
 
-    await restoreBackup(backupData);
+    await restoreBackup(backupResult.data);
 
     /**
      * Adding a slight delay to the process
@@ -83,7 +76,7 @@ export const SettingsPanelBackup = ({ closeHostDialog }: { closeHostDialog: () =
      */
 
     setTimeout(() => {
-      handleTeardown();
+      clear();
       closeHostDialog();
     }, 200);
   };
@@ -103,68 +96,60 @@ export const SettingsPanelBackup = ({ closeHostDialog }: { closeHostDialog: () =
           disabled={!notes?.length}
           onClick={handleDownloadBackup}
         >
-          Download Backup
+          New Backup
         </Button>
         <Button
           icon={
             <Icon>
-              <UploadIcon />
+              <RotateCcwClockIcon />
             </Icon>
           }
           onClick={handleSelectBackupFile}
         >
-          Restore Existing Backup
+          Restore Existing
         </Button>
       </Toolset>
-      {errorEmptyFile && (
+      {backupResult.status === "empty" && (
         <p className="mt-4 text-sm text-orange-500!">
           The selected backup file is empty. Please choose a different file.
         </p>
       )}
-      {errorCorruptedFile && (
+      {backupResult.status === "error" && (
         <p className="mt-4 text-sm text-red-500!">
           Sorry, something went wrong whilst reading the backup file. It may be corrupted.
         </p>
       )}
 
-      <Dialog
-        open={Boolean(
-          !errorEmptyFile && !errorCorruptedFile && Boolean(backupData?.content.notes.length),
-        )}
-      >
-        <DialogOverlay onClick={handleTeardown} />
-        <DialogContent align="center" title="Restore Backup File">
-          <h2 className="mb-4 text-lg">Restore Notes from Backup</h2>
-          <div className="mb-4 overflow-hidden rounded bg-base-100 px-2 py-1 font-mono text-xs text-ellipsis text-base-700 dark:bg-base-700 dark:text-base-200">
-            <code>{filesContent[0]?.name}</code>
-          </div>
-          <p className="mb-2">
-            The selected backup file contains {backupData?.content.notes?.length} notes and was
-            created on the{" "}
-            {new Date(backupData?.timestamp ?? 0).toLocaleDateString("en-gb", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })}
-            .
-          </p>
-          <p className="mb-4">Restoring this backup will erase all existing notes.</p>
-          <Toolset className="mt-8">
-            <Button
-              icon={
-                <Icon>
-                  <PackageCheckIcon />
-                </Icon>
-              }
-              variant="solid"
-              onClick={handleRestoreBackupFile}
-            >
-              Restore Notes
-            </Button>
-            <Button onClick={handleTeardown}>Cancel</Button>
-          </Toolset>
-        </DialogContent>
-      </Dialog>
+      {backupResult.status === "ready" && (
+        <Dialog open onOpenChange={(open) => !open && clear()}>
+          <DialogOverlay />
+          <DialogContent align="center" title="Restore Backup File" className="*:min-w-lg">
+            <h2 className="mb-4 text-lg">Confirm Restore</h2>
+            <div className="mb-4 overflow-hidden rounded bg-base-100 px-4 py-2 font-mono text-xs text-ellipsis text-base-700 dark:bg-base-700 dark:text-base-200">
+              {filesContent[0].name}
+            </div>
+            <p className="mb-2">
+              The provided backup file contains {backupResult.data.content.notes.length} note
+              {backupResult.data.content.notes.length === 1 ? "" : "s"}.
+            </p>
+            <p className="mb-4">Restoring this backup will erase all existing notes.</p>
+            <Toolset className="mt-8">
+              <Button
+                icon={
+                  <Icon>
+                    <PackageCheckIcon />
+                  </Icon>
+                }
+                variant="solid"
+                onClick={handleRestoreBackupFile}
+              >
+                Restore Notes
+              </Button>
+              <Button onClick={clear}>Cancel</Button>
+            </Toolset>
+          </DialogContent>
+        </Dialog>
+      )}
     </>
   );
 };

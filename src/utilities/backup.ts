@@ -1,13 +1,13 @@
-import { type NoteItem } from "#database/models";
+import type { Note } from "#/data/models.ts";
 
-import * as services from "../database/services";
+import * as services from "../data/services";
 
 export type BackupObject = {
   id: "notedeck";
   version: string;
   timestamp: number;
   content: {
-    notes: NoteItem[];
+    notes: Note[];
   };
 };
 
@@ -41,7 +41,7 @@ export const unpackBackup = (content: string) => {
 
 export const restoreBackup = async (parsedBackup: BackupObject) => {
   await services.notes.deleteAll();
-  parsedBackup.content.notes.forEach(async (note: NoteItem) => {
+  parsedBackup.content.notes.forEach(async (note: Note) => {
     await services.notes.createOne(note);
   });
 };
