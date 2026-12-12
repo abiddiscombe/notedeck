@@ -1,2 +1,3 @@
-onlyBuiltDependencies:
-  - esbuild
+allowBuilds:
+  workerd: false
+  esbuild: true
