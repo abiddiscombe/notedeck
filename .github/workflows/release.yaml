@@ -2,11 +2,16 @@ name: Release & Deploy
 
 on:
   workflow_dispatch:
+    inputs:
+      deploy_only:
+        description: "Disaster recovery mode. Skips release to deploy existing version."
+        type: boolean
+        default: false
 
 jobs:
   job_release:
     runs-on: ubuntu-latest
-    environment: prod1
+    environment: prod
     steps:
       - name: "Checkout"
         uses: actions/checkout@v6
@@ -16,13 +21,6 @@ jobs:
         with:
           node-version: 24
 
-      - name: Login to AB Internal Registry
-        uses: docker/login-action@v4
-        with:
-          registry: https://${{ vars.AB_INT_REGISTRY_HOST }}
-          username: ${{ vars.AB_INT_REGISTRY_USER }}
-          password: ${{ secrets.AB_INT_REGISTRY_PASS }}
-
       - name: "Install PNPM"
         uses: pnpm/action-setup@v6
 
@@ -31,11 +29,17 @@ jobs:
 
       - name: "Process Release"
         id: release
+        if: ${{ !inputs.deploy_only }}
         run: |
           git config user.name "notedeck[bot]"
           git config user.email "76795128+notedeck[bot]@users.noreply.github.com"
 
-          pnpm changeset:version
+          if git diff --cached --quiet && git diff --quiet; then
+            echo "::notice::No pending changesets. Nothing released or deployed."
+            exit 0
+          fi
+
+          pnpm changeset version
 
           git add -A
 
@@ -52,27 +56,24 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: "Build Vite App"
+      - name: "Build SPA Output"
+        if: ${{ inputs.deploy_only || steps.release.outputs.semver != '' }}
         run: pnpm build
 
-        # == FOR REGISTRY DEPLOYMENT ONLY ==
-      - name: Docker Build & Push
-        uses: docker/build-push-action@v7
-        with:
-          platforms: linux/amd64
-          context: .
-          push: true
-          tags: |
-            ${{ vars.AB_INT_REGISTRY_HOST }}/notes:latest
-            ${{ vars.AB_INT_REGISTRY_HOST }}/notes:${{ steps.release.outputs.semver }}
+      - name: "Deploy - Cloudflare Workers"
+        if: ${{ inputs.deploy_only || steps.release.outputs.semver != '' }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
 
-        # == FOR NOTEDECK.DEV DEPLOYMENT ONLY ==
-      - name: "Deploy to Azure Static Web Apps"
-        uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_BLACK_STONE_029252903 }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          action: "upload"
-          app_location: "dist"
-          skip_app_build: true
-          output_location: ""
+          if [ "$DEPLOY_ONLY" = "true" ]; then
+            TAG="v${VERSION}-r${GITHUB_RUN_NUMBER}"
+            MESSAGE="Redeploy v${VERSION} (versioning skipped)"
+          else
+            TAG="v${VERSION}"
+            MESSAGE="Release v${VERSION}"
+          fi
+
+          pnpm exec cf deploy dist --tag "$TAG" --message "$MESSAGE"
+        env:
+          DEPLOY_ONLY: ${{ inputs.deploy_only }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

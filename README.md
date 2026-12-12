@@ -1,7 +1,5 @@
 # NoteDeck
 
-![Website Status](https://img.shields.io/website?url=https%3A%2F%2Fnotedeck.dev&up_message=online&label=NoteDeck%20Status&style=for-the-badge)
-
 ![NoteDeck UI Screenshot](./README-banner.png)
 
 🗒️ **[notedeck.dev](https://notedeck.dev)**
@@ -14,3 +12,7 @@ NoteDeck is a free sticky notes board that works offline. Your notes are saved i
 - File-Based Backup & Restore Capability
 - Installable as a Progressive Web App for offline / native use.
 - Provides resizable "sticky notes" with support for multiple themes.
+
+## Development Guide
+
+Refer to [README-development.md](README-development.md) for details.

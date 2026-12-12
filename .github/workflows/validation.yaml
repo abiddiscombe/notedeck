@@ -23,11 +23,11 @@ jobs:
       - name: "Install Deps"
         run: pnpm install
 
-      - name: "Validate: Linting"
-        run: pnpm lint:ci
+      - name: "Style Checks"
+        run: pnpm fmt:check
 
-      - name: "Validate: TS Checks"
-        run: pnpm types:ci
+      - name: "Linting Checks"
+        run: pnpm lint:check
 
-      - name: "Validate: Code Formatting"
-        run: pnpm format:ci
+      - name: "Type Safety Checks"
+        run: pnpm types:check
