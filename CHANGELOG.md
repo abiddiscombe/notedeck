@@ -1,5 +1,20 @@
 # notedeck
 
+## 2.3.0
+
+### Minor Changes
+
+- 9792b5e: Refactors codebase structure and database models
+- bd42210: Updates deployment mechanisms to target Cloudflare Workers
+
+### Patch Changes
+
+- 07ce41b: Migrates formatting from Prettier to [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html).
+- 62da3d4: Updates internal code style to follow NodeJS' [subpath imports](https://nodejs.org/api/packages.html#subpath-imports) alias syntax.
+- 07ce41b: Migrates linting from ESLint to [Oxlint](https://oxc.rs/docs/guide/usage/linter.html).
+- 07ce41b: Updates application dependencies (1/2)
+- 9792b5e: Updates application dependencies (2/2)
+
 ## 2.2.0
 
 ### Minor Changes
