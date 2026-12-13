@@ -8,17 +8,15 @@
   },
   "scripts": {
     "dev": "vite",
-    "lint": "oxlint",
-    "lint:ci": "oxlint",
-    "lint:fix": "oxlint --fix",
+    "lint": "oxlint --fix",
+    "lint:check": "oxlint",
     "types": "tsc --noEmit",
-    "types:ci": "pnpm types",
+    "types:check": "tsc --noEmit",
     "build": "tsc && vite build",
-    "format": "oxfmt",
-    "format:ci": "oxfmt --check",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
     "preview": "vite preview",
-    "changeset": "changeset",
-    "changeset:version": "changeset version"
+    "changeset": "changeset"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.4.4",
@@ -49,6 +47,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "cf": "^1.1.0",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
     "oxlint-tsgolint": "^7.0.2009",
