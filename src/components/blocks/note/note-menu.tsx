@@ -1,46 +1,49 @@
+import { useReactFlow } from "@xyflow/react";
 import { CheckIcon, CodeIcon, CopyIcon, EllipsisIcon, TrashIcon } from "lucide-react";
 
 import { Button } from "#/components/elements/button";
 import { Icon } from "#/components/elements/icon";
 import { Popover, PopoverContent, PopoverTrigger } from "#/components/elements/popover";
-import type { Note } from "#/data/models.ts";
-import * as services from "#/data/services.ts";
+import type { Note, NoteUpdate } from "#/data/models.ts";
+import { noteServices } from "#/data/services.ts";
 import { themes } from "#/utilities/themes";
 
 import { NoteMenuTheme } from "./note-menu-theme";
 
 export const NoteMenu = (
   p: React.HTMLAttributes<HTMLDivElement> & {
-    noteData: Note;
+    data: Note;
     handleBringForwards: VoidFunction;
   },
 ) => {
+  const { screenToFlowPosition } = useReactFlow();
+
   const handleNoteDelete = () => {
-    void services.notes.deleteOne(p.noteData.id);
+    void noteServices.delete(p.data.id);
   };
 
-  const handleNoteModify = (updates: Partial<Omit<Note, "id">>) => {
-    void services.notes.updateOne(p.noteData.id, {
-      ...p.noteData,
-      ...updates,
-    });
+  const handleNoteModify = (updates: NoteUpdate) => {
+    void noteServices.update(p.data.id, updates);
   };
 
   const handleNoteDuplicate = () => {
-    // (Magic) Add X-20 and Y-120 pixels.
-    const maxX = p.noteData.posX + p.noteData.posW + 20;
-    const maxY = p.noteData.posY + p.noteData.posH + 120;
-    const tooWide = window.innerWidth < maxX;
-    const tooTall = window.innerHeight < maxY;
+    const position = p.data.position;
+    const viewportBottomRight = screenToFlowPosition({
+      x: window.innerWidth,
+      y: window.innerHeight,
+    });
+    const tooWide = position.x + position.width + 20 > viewportBottomRight.x;
+    const tooTall = position.y + position.height + 120 > viewportBottomRight.y;
 
-    void services.notes.createOne({
-      posX: p.noteData.posX + (tooWide ? -20 : 20),
-      posY: p.noteData.posY + (tooTall ? -20 : 20),
-      posW: p.noteData.posW,
-      posH: p.noteData.posH,
-      theme: p.noteData.theme,
-      content: p.noteData.content,
-      isMonospace: p.noteData.isMonospace,
+    void noteServices.create({
+      position: {
+        x: position.x + (tooWide ? -20 : 20),
+        y: position.y + (tooTall ? -20 : 20),
+        width: position.width,
+        height: position.height,
+      },
+      theme: p.data.theme,
+      content: p.data.content,
     });
   };
 
@@ -52,9 +55,9 @@ export const NoteMenu = (
       label: "Monospace",
       action: () =>
         handleNoteModify({
-          isMonospace: !p.noteData.isMonospace,
+          content: { monospace: !p.data.content.monospace },
         }),
-      isActive: p.noteData.isMonospace,
+      isActive: p.data.content.monospace,
       isDestructive: false,
     },
     {
@@ -95,7 +98,7 @@ export const NoteMenu = (
               key={menuTheme}
               onClick={() => handleNoteModify({ theme: menuTheme })}
               themeId={menuTheme}
-              themeIsActive={menuTheme === p.noteData.theme}
+              themeIsActive={menuTheme === p.data.theme}
             />
           ))}
         </div>

@@ -6,13 +6,13 @@ import { Dialog, DialogContent, DialogOverlay } from "#/components/elements/dial
 import { Icon } from "#/components/elements/icon";
 import { Toolset } from "#/components/elements/toolset";
 import { Tooltip, TooltipContent, TooltipTrigger } from "#/components/elements/tooltip";
-import * as services from "#/data/services.ts";
+import { noteServices } from "#/data/services.ts";
 
 export const NoteDelete = () => {
   const [showModal, setShowModal] = useState(false);
 
   const handleDeleteNotes = async () => {
-    await services.notes.deleteAll();
+    await noteServices.deleteAll();
     setShowModal(false);
   };
 

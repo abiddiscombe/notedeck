@@ -1,125 +1,90 @@
-import { useEffect, useId, useRef, useState } from "react";
-import Draggable, { DraggableData, DraggableEvent } from "react-draggable";
-import { twMerge } from "tailwind-merge";
+import type { Node, NodeProps } from "@xyflow/react";
+import { useId, useRef } from "react";
+import { twJoin, twMerge } from "tailwind-merge";
 
 import type { Note as _Note } from "#/data/models.ts";
-import * as services from "#/data/services.ts";
+import { noteServices } from "#/data/services.ts";
 import { themes } from "#/utilities/themes";
 
 import { NoteMenu } from "./note-menu";
 
-export const Note = (
-  p: React.HTMLAttributes<HTMLElement> & {
-    noteData: _Note;
-    useOpaqueNotes?: boolean;
-  },
-) => {
-  const id = useId();
+type NoteNode = Node<_Note & Record<string, unknown>, "note">;
+
+export const Note = (p: NodeProps<NoteNode>) => {
   const textareaId = useId();
-  const nodeRef = useRef<HTMLElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  const [notePosition, setNotePosition] = useState({
-    posX: p.noteData.posX,
-    posY: p.noteData.posY,
-    posZ: p.noteData.posZ,
-    posW: p.noteData.posW,
-    posH: p.noteData.posH,
-  });
-
-  useEffect(() => {
-    void services.notes.updateOne(p.noteData.id, notePosition);
-  }, [notePosition, p.noteData.id]);
-
-  if (!p.noteData) {
-    return null;
-  }
-
-  const handleDragEvent = (_: DraggableEvent, data: DraggableData) => {
-    setNotePosition((prevState) => ({
-      ...prevState,
-      posX: prevState.posX + data.deltaX,
-      posY: prevState.posY + data.deltaY,
-    }));
-  };
-
   const handleResizeEvent = () => {
-    const textareaSize = textareaRef.current?.getBoundingClientRect();
-    if (textareaSize?.width && textareaSize?.height) {
-      setNotePosition((prevState) => ({
-        ...prevState,
-        posW: textareaSize.width,
-        posH: textareaSize.height,
-      }));
+    const textarea = textareaRef.current;
+    if (!textarea) {
+      return;
     }
+
+    // getBoundingClientRect includes React Flow's zoom transform; offsets stay in flow units.
+    const posW = textarea.offsetWidth;
+    const posH = textarea.offsetHeight;
+    if (
+      Math.abs(posW - p.data.position.width) <= 1 &&
+      Math.abs(posH - p.data.position.height) <= 1
+    ) {
+      return;
+    }
+
+    void noteServices.update(p.data.id, {
+      position: { width: posW, height: posH },
+    });
   };
 
   const handleBringForwards = async () => {
-    const highestId = await services.notes.getTopZIndex();
-    if (highestId !== notePosition.posZ) {
-      setNotePosition((prevState) => ({
-        ...prevState,
-        posZ: highestId + 1,
-      }));
+    const highestId = await noteServices.getTopZIndex();
+    if (highestId !== p.data.position.z) {
+      void noteServices.update(p.data.id, {
+        position: { z: highestId + 1 },
+      });
     }
   };
 
-  const theme = themes[p.noteData.theme || "yellow"];
+  const theme = themes[p.data.theme || "yellow"];
 
   return (
-    <Draggable
-      nodeRef={nodeRef}
-      bounds="parent"
-      handle=".handle"
-      onDrag={handleDragEvent}
-      position={{
-        x: notePosition.posX,
-        y: notePosition.posY,
-      }}
-    >
-      <article
-        id={id}
-        ref={nodeRef}
-        className={twMerge(
-          "absolute rounded shadow-sm",
-          p.useOpaqueNotes ? theme.noteOpaque : theme.note,
-          !p.noteData.content && "not-[&:hover]:animate-pulse",
-        )}
-        style={{ zIndex: notePosition.posZ }}
-      >
-        <div className="flex items-stretch rounded-t">
-          <button
-            aria-label="Reposition Note"
-            onMouseDown={() => handleBringForwards()}
-            className="handle grow cursor-grab px-2"
-          />
-          <NoteMenu handleBringForwards={handleBringForwards} noteData={p.noteData} />
-        </div>
-        <label className="hidden" htmlFor={textareaId}>
-          Note Content
-        </label>
-        <textarea
-          id={textareaId}
-          ref={textareaRef}
-          onChange={() =>
-            services.notes.updateOne(p.noteData.id, {
-              content: textareaRef.current?.value,
-            })
-          }
-          onClick={() => handleBringForwards()}
-          onMouseUp={() => handleResizeEvent()}
-          placeholder="Click here to edit this note."
-          defaultValue={p.noteData.content}
-          style={{
-            width: notePosition.posW,
-            height: notePosition.posH,
-          }}
-          className={twMerge(
-            `min-h-[2.6em] min-w-[16em] resize rounded-b bg-white/0 p-2 font-medium! text-base-950 dark:text-base-100`,
-            p.noteData.isMonospace && "font-mono! text-sm!",
+    <article className={twJoin(theme.note, "rounded-lg shadow-sm overflow-hidden")}>
+      <div className="flex items-stretch">
+        <button
+          aria-label="Reposition Note"
+          onMouseDown={() => handleBringForwards()}
+          className={twJoin(
+            "grow cursor-grab px-2",
+
+            /** React Flow Handle Target */
+            "handle",
           )}
         />
-      </article>
-    </Draggable>
+        <NoteMenu handleBringForwards={handleBringForwards} data={p.data} />
+      </div>
+      <label className="hidden" htmlFor={textareaId}>
+        Note Content
+      </label>
+      <textarea
+        id={textareaId}
+        ref={textareaRef}
+        onChange={(event) =>
+          noteServices.update(p.data.id, {
+            content: { prose: event.currentTarget.value },
+          })
+        }
+        onClick={() => handleBringForwards()}
+        onMouseUp={handleResizeEvent}
+        placeholder="Click here to edit this note."
+        defaultValue={p.data.content.prose}
+        style={{
+          width: p.data.position.width,
+          height: p.data.position.height,
+        }}
+        className={twMerge(
+          "nodrag min-h-[2.6em] min-w-[16em] resize bg-white/0 p-2 font-medium! text-base-950 dark:text-base-100",
+          p.data.content.monospace && "font-mono! text-sm!",
+        )}
+      />
+    </article>
   );
 };

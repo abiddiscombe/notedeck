@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "@xyflow/react/style.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -43,6 +44,16 @@
   --color-destructive-800: var(--color-red-800);
   --color-destructive-900: var(--color-red-900);
   --color-destructive-950: var(--color-red-950);
+
+  --color-app-bg: var(--color-base-100);
+  --color-app-flow-bg: var(--color-white);
+  --color-app-flow-fg: var(--color-base-200);
+}
+
+.dark {
+  --color-app-bg: var(--color-black);
+  --color-app-flow-bg: var(--color-base-950);
+  --color-app-flow-fg: var(--color-base-800);
 }
 
 /**
@@ -73,6 +84,14 @@ h3 {
 p,
 small {
   @apply text-base-900 dark:text-base-100;
+}
+
+/**
+ * React Flow
+ */
+
+.react-flow__attribution {
+  @apply bg-white/40 border border-base-200 rounded-tl-lg px-2 py-1 hover:bg-white;
 }
 
 /**
