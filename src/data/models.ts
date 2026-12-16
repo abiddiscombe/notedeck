@@ -1,43 +1,43 @@
 import type { IndexableType } from "dexie";
 
-export interface NoteContent {
-  prose: string;
-  monospace: boolean;
-}
-
-export interface NotePosition {
-  x: number;
-  y: number;
-  z: number;
-  width: number;
-  height: number;
-}
-
-export interface Note {
+export interface SettingsModel {
   id: IndexableType;
-  theme: string;
-  content: NoteContent;
-  position: NotePosition;
+  key: string;
+  value: string;
 }
 
-export interface DatabaseNote {
+export interface CanvasNoteModel {
+  id: IndexableType;
+  content: {
+    type: "sans" | "mono";
+    color: string;
+    prose: string;
+    ghost: boolean;
+  };
+  position: {
+    x: number;
+    y: number;
+    z: number;
+    width: number;
+    height: number;
+  };
+}
+
+export interface DatabaseSettingsModel {
+  id: IndexableType;
+  key: string;
+  value: string;
+}
+
+export interface DatabaseCanvasNoteModel {
   id: IndexableType;
   posX: number;
   posY: number;
   posZ: number;
   posW: number;
   posH: number;
-  theme: string;
-  content: string;
-  isMonospace: boolean;
+  contentType: CanvasNoteModel["content"]["type"];
+  contentColor: string;
+  contentProse: string;
+  contentGhost: boolean;
 }
-
-export type NoteCreateInput = Pick<Note, "theme" | "content"> & {
-  position: Pick<NotePosition, "x" | "y"> & Partial<Omit<NotePosition, "x" | "y">>;
-};
-
-export type NoteUpdate = {
-  theme?: string;
-  content?: Partial<NoteContent>;
-  position?: Partial<NotePosition>;
-};

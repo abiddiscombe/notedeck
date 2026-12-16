@@ -2,4 +2,4 @@
 notedeck: major
 ---
 
-Migrate to React Flow interactive canvas
+Migrates to an interactive canvas, powered by React Flow.
