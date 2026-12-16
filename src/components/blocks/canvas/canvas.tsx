@@ -8,16 +8,16 @@ import {
 import { useLiveQuery } from "dexie-react-hooks";
 import { useEffect } from "react";
 
-import type { Note as NoteData } from "#/data/models.ts";
-import { noteServices } from "#/data/services.ts";
+import type { CanvasNoteModel } from "#/data/models.ts";
+import { canvasServices } from "#/data/services-canvas";
 
-import { Note } from "./note/note";
+import { CanvasNote } from "./canvas-note";
 
 const nodeTypes = {
-  note: Note,
+  note: CanvasNote,
 };
 
-type NoteNode = Node<NoteData & Record<string, unknown>, "note">;
+type NoteNode = Node<CanvasNoteModel & Record<string, unknown>, "note">;
 
 const flowWidth = 8000;
 const flowHeight = 6000;
@@ -33,7 +33,7 @@ const viewBounds: CoordinateExtent = [
   [flowWidth + flowPadding, flowHeight + flowPadding],
 ];
 
-const toNodeId = (id: NoteData["id"]) => {
+const toNodeId = (id: CanvasNoteModel["id"]) => {
   const serializedId = JSON.stringify(id);
   if (serializedId === undefined) {
     throw new Error("Note IDs must be serializable as React Flow node IDs.");
@@ -41,27 +41,27 @@ const toNodeId = (id: NoteData["id"]) => {
   return serializedId;
 };
 
-export const Board = () => {
-  const notes = useLiveQuery(() => noteServices.list());
+export const Canvas = () => {
+  const notes = useLiveQuery(() => canvasServices.note.list());
+
   const [nodes, setNodes, onNodesChange] = useNodesState<NoteNode>([]);
 
   useEffect(() => {
     if (notes) {
-      setNodes(
-        notes.map((note) => ({
-          id: toNodeId(note.id),
-          type: "note",
-          position: { x: note.position.x, y: note.position.y },
-          data: { ...note },
-          dragHandle: ".handle",
-          zIndex: note.position.z,
-        })),
-      );
+      const noteNodes: NoteNode[] = notes.map((note) => ({
+        id: toNodeId(note.id),
+        type: "note",
+        position: { x: note.position.x, y: note.position.y },
+        data: { ...note },
+        dragHandle: ".handle",
+        zIndex: note.position.z,
+      }));
+      setNodes(noteNodes);
     }
   }, [notes, setNodes]);
 
   const handleNodeDragStop = (_: unknown, node: NoteNode) => {
-    void noteServices.update(node.data.id, {
+    void canvasServices.note.update(node.data.id, {
       position: {
         x: node.position.x,
         y: node.position.y,
@@ -96,8 +96,9 @@ export const Board = () => {
               backgroundImage:
                 "radial-gradient(circle, var(--color-app-flow-fg) 1px, transparent 1px)",
               backgroundSize: `20px 20px`,
+              zIndex: -1,
             }}
-            className="bg-app-flow-bg pointer-events-none absolute top-0 left-0 z-0 border-2 border-base-300 shadow-lg"
+            className="bg-app-flow-bg pointer-events-none absolute top-0 left-0 border-2 border-base-300 shadow-lg"
           />
         </ViewportPortal>
       </ReactFlow>

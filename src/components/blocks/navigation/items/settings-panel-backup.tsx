@@ -9,7 +9,7 @@ import { Button } from "#/components/elements/button";
 import { Dialog, DialogContent, DialogOverlay } from "#/components/elements/dialog";
 import { Icon } from "#/components/elements/icon";
 import { Toolset } from "#/components/elements/toolset";
-import { noteServices } from "#/data/services.ts";
+import { canvasServices } from "#/data/services-canvas";
 import { type BackupObject, createBackup, restoreBackup, unpackBackup } from "#/utilities/backup";
 
 type BackupResult =
@@ -19,7 +19,7 @@ type BackupResult =
   | { status: "ready"; data: BackupObject };
 
 export const SettingsPanelBackup = ({ closeHostDialog }: { closeHostDialog: () => void }) => {
-  const notes = useLiveQuery(() => noteServices.list());
+  const notes = useLiveQuery(() => canvasServices.note.list());
 
   const { clear, openFilePicker, filesContent } = useFilePicker({
     multiple: false,

@@ -1,7 +1,7 @@
 import { ReactFlowProvider } from "@xyflow/react";
 
-import { Board } from "#/components/blocks/board";
-import { NavMenu } from "#/components/blocks/nav-menu/nav-menu";
+import { Canvas } from "#/components/blocks/canvas/canvas";
+import { Navigation } from "#/components/blocks/navigation/navigation";
 
 import { CheckViewportProvider } from "./providers/check-viewport";
 
@@ -9,8 +9,8 @@ export const App = () => {
   return (
     <ReactFlowProvider>
       <CheckViewportProvider>
-        <Board />
-        <NavMenu />
+        <Canvas />
+        <Navigation />
       </CheckViewportProvider>
     </ReactFlowProvider>
   );

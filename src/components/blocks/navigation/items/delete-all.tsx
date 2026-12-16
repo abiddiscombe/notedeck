@@ -1,3 +1,4 @@
+import { useLiveQuery } from "dexie-react-hooks";
 import { TrashIcon } from "lucide-react";
 import { useState } from "react";
 
@@ -6,13 +7,15 @@ import { Dialog, DialogContent, DialogOverlay } from "#/components/elements/dial
 import { Icon } from "#/components/elements/icon";
 import { Toolset } from "#/components/elements/toolset";
 import { Tooltip, TooltipContent, TooltipTrigger } from "#/components/elements/tooltip";
-import { noteServices } from "#/data/services.ts";
+import { canvasServices } from "#/data/services-canvas";
 
-export const NoteDelete = () => {
+export const DeleteAll = () => {
   const [showModal, setShowModal] = useState(false);
 
+  const hasNotes = useLiveQuery(canvasServices.note.populated);
+
   const handleDeleteNotes = async () => {
-    await noteServices.deleteAll();
+    await canvasServices.note.deleteAll();
     setShowModal(false);
   };
 
@@ -29,19 +32,17 @@ export const NoteDelete = () => {
             variant="ghost"
             aria-label="Delete All Notes"
             className="rounded-full"
+            disabled={!hasNotes}
             onClick={() => setShowModal(true)}
           />
         </TooltipTrigger>
-        <TooltipContent align="end">Delete All Notes</TooltipContent>
+        <TooltipContent align="end">Clear Canvas</TooltipContent>
       </Tooltip>
       <Dialog open={showModal}>
         <DialogOverlay onClick={() => setShowModal(false)} />
         <DialogContent align="center" title="Confirm Notes Deletion">
-          <h2 className="mb-4 text-lg">Confirm Notes Deletion</h2>
-          <p>
-            Are you sure you wish to permanently delete all your notes? This action cannot be
-            undone.
-          </p>
+          <h2 className="mb-4 text-lg">Clear Canvas?</h2>
+          <p>Are you sure you wish to clear the canvas? This action cannot be undone.</p>
           <Toolset className="mt-8">
             <Button
               icon={
@@ -52,7 +53,7 @@ export const NoteDelete = () => {
               variant="destructive"
               onClick={() => handleDeleteNotes()}
             >
-              Delete Notes
+              Delete
             </Button>
             <Button onClick={() => setShowModal(false)}>Cancel</Button>
           </Toolset>

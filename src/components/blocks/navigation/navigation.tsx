@@ -1,10 +1,10 @@
 import { Surface } from "#/components/elements/core/surface";
 
-import { NoteAdd } from "./items/note-add";
-import { NoteDelete } from "./items/note-delete";
+import { AddNote } from "./items/add-note";
+import { DeleteAll } from "./items/delete-all";
 import { SettingsPanel } from "./items/settings-panel";
 
-export const NavMenu = () => {
+export const Navigation = () => {
   return (
     <Surface
       shadow
@@ -12,8 +12,8 @@ export const NavMenu = () => {
       className="absolute z-1000 flex items-center rounded-full *:animate-in *:slide-in-from-end-2 *:fade-in top-3 right-3 p-1"
     >
       <nav>
-        <NoteAdd />
-        <NoteDelete />
+        <AddNote />
+        <DeleteAll />
         <SettingsPanel />
       </nav>
     </Surface>

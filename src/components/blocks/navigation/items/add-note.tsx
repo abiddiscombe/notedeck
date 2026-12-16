@@ -1,11 +1,11 @@
 import { useReactFlow } from "@xyflow/react";
-import { PlusIcon } from "lucide-react";
+import { StickyNotePlusIcon } from "lucide-react";
 
 import { Button } from "#/components/elements/button";
 import { Icon } from "#/components/elements/icon";
-import { noteServices } from "#/data/services.ts";
+import { canvasServices } from "#/data/services-canvas";
 
-export const NoteAdd = () => {
+export const AddNote = () => {
   const { screenToFlowPosition } = useReactFlow();
 
   const createNewNote = () => {
@@ -14,11 +14,12 @@ export const NoteAdd = () => {
       y: window.innerHeight / 2,
     });
 
-    void noteServices.create({
-      theme: "yellow",
+    void canvasServices.note.create({
       content: {
+        type: "sans",
+        color: "yellow",
         prose: "",
-        monospace: false,
+        ghost: false,
       },
       position: {
         x: center.x + 200,
@@ -32,16 +33,14 @@ export const NoteAdd = () => {
   return (
     <Button
       icon={
-        <Icon>
-          <PlusIcon />
+        <Icon size="md">
+          <StickyNotePlusIcon />
         </Icon>
       }
       variant="solid"
-      aria-label="Create Note"
+      aria-label="Add Note"
       className="mr-1.5 rounded-full"
       onClick={() => createNewNote()}
-    >
-      Note
-    </Button>
+    />
   );
 };

@@ -1,14 +1,19 @@
 import type { IndexableType } from "dexie";
 
-import type { Note, NoteCreateInput } from "#/data/models.ts";
-import { noteServices } from "#/data/services";
+import type { CanvasNoteModel } from "#/data/models.ts";
+import { canvasServices } from "#/data/services-canvas";
+
+type CanvasNoteCreateInput = Pick<CanvasNoteModel, "content"> & {
+  position: Pick<CanvasNoteModel["position"], "x" | "y"> &
+    Partial<Omit<CanvasNoteModel["position"], "x" | "y">>;
+};
 
 export type BackupObject = {
   id: "notedeck";
   version: string;
   timestamp: number;
   content: {
-    notes: Note[];
+    notes: CanvasNoteModel[];
   };
 };
 
@@ -26,14 +31,16 @@ const invalidNoteError = () =>
     "Failed to restore backup. A note was missing required fields or had an unsupported format.",
   );
 
-const toPublicNote = (value: unknown): Note => {
-  if (!isRecord(value) || !isNoteId(value.id) || typeof value.theme !== "string") {
+const toPublicNote = (value: unknown): CanvasNoteModel => {
+  if (!isRecord(value) || !isNoteId(value.id)) {
     throw invalidNoteError();
   }
 
   if (
-    typeof value.content === "string" &&
-    typeof value.isMonospace === "boolean" &&
+    typeof value.contentColor === "string" &&
+    typeof value.contentProse === "string" &&
+    typeof value.contentGhost === "boolean" &&
+    (value.contentType === "mono" || value.contentType === "sans") &&
     isNumber(value.posX) &&
     isNumber(value.posY) &&
     isNumber(value.posZ) &&
@@ -42,10 +49,11 @@ const toPublicNote = (value: unknown): Note => {
   ) {
     return {
       id: value.id,
-      theme: value.theme,
       content: {
-        prose: value.content,
-        monospace: value.isMonospace,
+        type: value.contentType,
+        color: value.contentColor,
+        prose: value.contentProse,
+        ghost: value.contentGhost,
       },
       position: {
         x: value.posX,
@@ -61,8 +69,10 @@ const toPublicNote = (value: unknown): Note => {
   const position = value.position;
   if (
     isRecord(content) &&
+    typeof content.color === "string" &&
     typeof content.prose === "string" &&
-    typeof content.monospace === "boolean" &&
+    typeof content.ghost === "boolean" &&
+    (content.type === "mono" || content.type === "sans") &&
     isRecord(position) &&
     isNumber(position.x) &&
     isNumber(position.y) &&
@@ -72,10 +82,70 @@ const toPublicNote = (value: unknown): Note => {
   ) {
     return {
       id: value.id,
-      theme: value.theme,
       content: {
+        type: content.type,
+        color: content.color,
         prose: content.prose,
-        monospace: content.monospace,
+        ghost: content.ghost,
+      },
+      position: {
+        x: position.x,
+        y: position.y,
+        z: position.z,
+        width: position.width,
+        height: position.height,
+      },
+    };
+  }
+
+  const legacyContent = value.content;
+  if (
+    typeof value.theme === "string" &&
+    typeof legacyContent === "string" &&
+    typeof value.isMonospace === "boolean" &&
+    isNumber(value.posX) &&
+    isNumber(value.posY) &&
+    isNumber(value.posZ) &&
+    isNumber(value.posW) &&
+    isNumber(value.posH)
+  ) {
+    return {
+      id: value.id,
+      content: {
+        type: value.isMonospace ? "mono" : "sans",
+        color: value.theme,
+        prose: legacyContent,
+        ghost: false,
+      },
+      position: {
+        x: value.posX,
+        y: value.posY,
+        z: value.posZ,
+        width: value.posW,
+        height: value.posH,
+      },
+    };
+  }
+
+  if (
+    typeof value.theme === "string" &&
+    isRecord(legacyContent) &&
+    typeof legacyContent.prose === "string" &&
+    typeof legacyContent.monospace === "boolean" &&
+    isRecord(position) &&
+    isNumber(position.x) &&
+    isNumber(position.y) &&
+    isNumber(position.z) &&
+    isNumber(position.width) &&
+    isNumber(position.height)
+  ) {
+    return {
+      id: value.id,
+      content: {
+        color: value.theme,
+        prose: legacyContent.prose,
+        type: legacyContent.monospace ? "mono" : "sans",
+        ghost: false,
       },
       position: {
         x: position.x,
@@ -91,7 +161,7 @@ const toPublicNote = (value: unknown): Note => {
 };
 
 export const createBackup = async () => {
-  const noteList = await noteServices.list();
+  const noteList = await canvasServices.note.list();
 
   const backupContent: BackupObject = {
     id: "notedeck",
@@ -130,15 +200,14 @@ export const unpackBackup = (content: string): BackupObject => {
   };
 };
 
-const toCreateInput = (note: Note): NoteCreateInput => ({
-  theme: note.theme,
+const toCreateInput = (note: CanvasNoteModel): CanvasNoteCreateInput => ({
   content: note.content,
   position: note.position,
 });
 
 export const restoreBackup = async (parsedBackup: BackupObject) => {
-  await noteServices.deleteAll();
+  await canvasServices.note.deleteAll();
   for (const note of parsedBackup.content.notes) {
-    await noteServices.create(toCreateInput(note));
+    await canvasServices.note.create(toCreateInput(note));
   }
 };

@@ -1,13 +1,11 @@
 import { Dexie, type IndexableType, type Table } from "dexie";
 
-import type { DatabaseNote } from "./models";
-
-enum TABLE_NAMES {
-  Notes = "notes",
-}
+import type { DatabaseSettingsModel } from "./models";
+import type { DatabaseCanvasNoteModel } from "./models";
 
 export class MySubClassedDexie extends Dexie {
-  notes!: Table<DatabaseNote, IndexableType, Omit<DatabaseNote, "id">>;
+  settings!: Table<DatabaseSettingsModel, IndexableType, Omit<DatabaseSettingsModel, "id">>;
+  canvasNotes!: Table<DatabaseCanvasNoteModel, IndexableType, Omit<DatabaseCanvasNoteModel, "id">>;
 
   constructor() {
     super("notedeck-db");
@@ -23,7 +21,7 @@ export class MySubClassedDexie extends Dexie {
       })
       .upgrade((transaction) => {
         return transaction
-          .table(TABLE_NAMES.Notes)
+          .table("notes")
           .toCollection()
           .modify((note) => {
             note.posX = note.positionX;
@@ -48,12 +46,33 @@ export class MySubClassedDexie extends Dexie {
       })
       .upgrade((transaction) => {
         return transaction
-          .table(TABLE_NAMES.Notes)
+          .table("notes")
           .toCollection()
           .modify((note) => {
             delete note.isPriority;
           });
       });
+
+    this.version(5)
+      .stores({
+        notes: null,
+        settings: "++id, &key, value",
+        canvasNotes:
+          "++id, posX, posY, posZ, posH, posW, contentColor, contentType, contentGhost, contentProse",
+      })
+      .upgrade((transaction) =>
+        transaction
+          .table("notes")
+          .toCollection()
+          .modify((note) => {
+            note.contentColor = note.theme;
+            note.contentProse = note.content;
+            note.contentType = note.isMonospace ? "mono" : "sans";
+            delete note.theme;
+            delete note.content;
+            delete note.isMonospace;
+          }),
+      );
   }
 }
 
