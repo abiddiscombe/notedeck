@@ -19,14 +19,6 @@ export const Dialog = RadixDialog.Root;
 export const DialogClose = RadixDialog.Close;
 
 /**
- * @name DialogPortal
- *
- * Portal for rendering dialog content outside its DOM position.
- */
-
-export const DialogPortal = RadixDialog.Portal;
-
-/**
  * @name DialogTrigger
  *
  * Control that opens its parent dialog.
@@ -64,7 +56,11 @@ const stylesDialogOverlay =
  */
 
 export const DialogOverlay = ({ className, ...p }: RadixDialog.DialogOverlayProps) => {
-  return <RadixDialog.Overlay {...p} className={twMerge(stylesDialogOverlay, className)} />;
+  return (
+    <RadixDialog.Portal>
+      <RadixDialog.Overlay {...p} className={twMerge(stylesDialogOverlay, className)} />
+    </RadixDialog.Portal>
+  );
 };
 
 const stylesDialogContent = cva(
@@ -76,7 +72,7 @@ const stylesDialogContent = cva(
         right: "right-0 rounded-l border-r-0 slide-in-from-right-4",
         bottom: "bottom-0 w-full rounded-t border-x-0 border-b-0 pb-10 slide-in-from-bottom-4",
         center:
-          "top-0 right-0 bottom-0 left-0 m-auto h-fit max-w-md place-items-center rounded zoom-in-[96%] *:w-full",
+          "top-0 right-0 bottom-0 left-0 m-auto h-fit w-lg place-items-center rounded zoom-in-[96%] *:w-full",
       },
     },
     defaultVariants: {
@@ -103,6 +99,8 @@ export const DialogContent = ({
   ...p
 }: RadixDialog.DialogContentProps & VariantProps<typeof stylesDialogContent>) => {
   return (
-    <RadixDialog.Content {...p} className={twMerge(stylesDialogContent({ align }), className)} />
+    <RadixDialog.Portal>
+      <RadixDialog.Content {...p} className={twMerge(stylesDialogContent({ align }), className)} />
+    </RadixDialog.Portal>
   );
 };
