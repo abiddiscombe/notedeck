@@ -88,12 +88,6 @@ export const SettingsPanelBackup = ({ closeHostDialog }: { closeHostDialog: () =
 
   return (
     <>
-      <Typography variant="h3" className="mb-2">
-        Backup & Restore
-      </Typography>
-      <Typography className="mb-4">
-        Create a backup of your notes to restore them from later, or to transfer to a new device.
-      </Typography>
       <ToolGroup axis="y">
         <Button
           icon={DownloadIcon}

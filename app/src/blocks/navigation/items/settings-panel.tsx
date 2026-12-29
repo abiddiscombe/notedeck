@@ -6,16 +6,17 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@notedeck/components/core/dialog";
-import { Link } from "@notedeck/components/core/link";
+import { Icon } from "@notedeck/components/core/icon";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@notedeck/components/core/tooltip";
 import { Typography } from "@notedeck/components/core/typography";
-import { MenuIcon, XIcon } from "lucide-react";
+import { ExternalLinkIcon, MenuIcon, XIcon } from "lucide-react";
 import { useState } from "react";
 
 import { SettingsPanelBackup } from "./settings-panel-backup";
 import { SettingsPanelTheme } from "./settings-panel-theme";
 
 const label = "Settings";
+const version = APP_VERSION;
 
 export const SettingsPanel = () => {
   const [showDialog, setShowDialog] = useState(false);
@@ -36,28 +37,47 @@ export const SettingsPanel = () => {
           <TooltipContent align="end">{label}</TooltipContent>
         </Tooltip>
         <DialogOverlay />
-        <DialogContent align="right" className="bg-ui-bg px-5 py-4.5">
-          <div className="mb-6 flex items-center gap-3">
-            <DialogTitle asChild>
-              <Typography variant="h2">{label}</Typography>
-            </DialogTitle>
-            <Button
-              variant="ghost"
-              onClick={() => setShowDialog(false)}
-              className="ml-auto rounded-full"
-              aria-label="Close Settings Menu"
-              icon={XIcon}
-            />
+        <DialogContent align="right" className="flex min-h-0 flex-col overflow-auto p-0">
+          <div className="border-b border-b-ui-bd px-5 py-4.5">
+            <div className="mb-6 flex items-center gap-3">
+              <DialogTitle asChild>
+                <Typography variant="h2">{label}</Typography>
+              </DialogTitle>
+              <Button
+                variant="ghost"
+                onClick={() => setShowDialog(false)}
+                className="ml-auto rounded-full"
+                aria-label="Close Settings Menu"
+                icon={XIcon}
+              />
+            </div>
+            <Typography className="mb-8">
+              NoteDeck is a free sticky notes board that works offline. Your notes are saved in your
+              browser and never leave your device.
+            </Typography>
+            <SettingsPanelTheme />
           </div>
-          <Typography className="mb-8">
-            <Link href="https://github.com/abiddiscombe/notedeck" target="_blank">
-              NoteDeck
-            </Link>{" "}
-            is a free sticky notes board that works offline. Your notes are saved in your browser
-            and never leave your device.
-          </Typography>
-          <SettingsPanelTheme />
-          <SettingsPanelBackup closeHostDialog={handleCloseDialog} />
+          <section className="grow border-b border-b-ui-bd px-5 py-4.5">
+            <Typography variant="h3" className="mb-2">
+              Backup & Restore
+            </Typography>
+            <Typography className="mb-4">
+              Create a backup of your notes to restore them from later, or to transfer to a new
+              device.
+            </Typography>
+            <SettingsPanelBackup closeHostDialog={handleCloseDialog} />
+          </section>
+          <section className="flex items-center justify-between gap-2 px-5 py-4.5">
+            <Typography variant="muted">NoteDeck v{version}</Typography>
+            <Button asChild size="sm">
+              <a href="https://github.com/abiddiscombe/notedeck" target="_blank">
+                View Source
+                <Icon size="sm">
+                  <ExternalLinkIcon />
+                </Icon>
+              </a>
+            </Button>
+          </section>
         </DialogContent>
       </Dialog>
     </>

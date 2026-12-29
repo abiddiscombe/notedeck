@@ -25,7 +25,7 @@ export const SettingsPanelTheme = () => {
   ];
 
   return (
-    <ToolGroup className="mb-8 grid grid-cols-[1fr_1fr_1fr]">
+    <ToolGroup className="grid grid-cols-[1fr_1fr_1fr]">
       {themes.map((theme) => (
         <Button
           key={theme.id}
