@@ -1,5 +1,5 @@
 ---
-notedeck: major
+"@notedeck/app": major
 ---
 
-Migrates to an interactive canvas, powered by React Flow.
+Migrate to an interactive canvas, powered by React Flow.

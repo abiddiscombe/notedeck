@@ -1,0 +1,249 @@
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@layer theme {
+  @theme {
+    --font-sans:
+      -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica,
+      Cantarell, Ubuntu, roboto, noto, arial, sans-serif;
+
+    --text-sm: 0.75rem;
+    --text-lg: 1rem;
+    --text-base: 0.875rem;
+
+    --radius-ui-form: var(--radius-md);
+    --radius-ui-card: var(--radius-lg);
+
+    --text-sm--line-height: calc(1 / 0.75);
+    --text-lg--line-height: calc(1.5 / 1);
+    --text-base--line-height: calc(1.25 / 0.875);
+
+    --color-black: #000000;
+    --color-white: #ffffff;
+
+    --color-ui-base-50: var(--color-zinc-50);
+    --color-ui-base-100: var(--color-zinc-100);
+    --color-ui-base-200: var(--color-zinc-200);
+    --color-ui-base-300: var(--color-zinc-300);
+    --color-ui-base-400: var(--color-zinc-400);
+    --color-ui-base-500: var(--color-zinc-500);
+    --color-ui-base-600: var(--color-zinc-600);
+    --color-ui-base-700: var(--color-zinc-700);
+    --color-ui-base-800: var(--color-zinc-800);
+    --color-ui-base-900: var(--color-zinc-900);
+    --color-ui-base-950: var(--color-zinc-950);
+
+    --color-ui-accent-50: var(--color-sky-50);
+    --color-ui-accent-100: var(--color-sky-100);
+    --color-ui-accent-200: var(--color-sky-200);
+    --color-ui-accent-300: var(--color-sky-300);
+    --color-ui-accent-400: var(--color-sky-400);
+    --color-ui-accent-500: var(--color-sky-500);
+    --color-ui-accent-600: var(--color-sky-600);
+    --color-ui-accent-700: var(--color-sky-700);
+    --color-ui-accent-800: var(--color-sky-800);
+    --color-ui-accent-900: var(--color-sky-900);
+    --color-ui-accent-950: var(--color-sky-950);
+
+    --color-ui-success-50: var(--color-green-50);
+    --color-ui-success-100: var(--color-green-100);
+    --color-ui-success-200: var(--color-green-200);
+    --color-ui-success-300: var(--color-green-300);
+    --color-ui-success-400: var(--color-green-400);
+    --color-ui-success-500: var(--color-green-500);
+    --color-ui-success-600: var(--color-green-600);
+    --color-ui-success-700: var(--color-green-700);
+    --color-ui-success-800: var(--color-green-800);
+    --color-ui-success-900: var(--color-green-900);
+    --color-ui-success-950: var(--color-green-950);
+
+    --color-ui-destructive-50: oklch(97.7% 0.011 31.1);
+    --color-ui-destructive-100: oklch(94.6% 0.027 31);
+    --color-ui-destructive-200: oklch(88.6% 0.061 31);
+    --color-ui-destructive-300: oklch(80.6% 0.111 31);
+    --color-ui-destructive-400: oklch(70.2% 0.19 31);
+    --color-ui-destructive-500: oklch(63.8% 0.248 31);
+    --color-ui-destructive-600: oklch(55.7% 0.218 30.9);
+    --color-ui-destructive-700: oklch(49.1% 0.192 30.8);
+    --color-ui-destructive-800: oklch(42.5% 0.167 30.7);
+    --color-ui-destructive-900: oklch(38.1% 0.15 30.7);
+    --color-ui-destructive-950: oklch(27.9% 0.102 31);
+
+    /* Surfaces */
+    --color-ui-bg: var(--color-ui-base-50);
+    --color-ui-bd: var(--color-ui-base-200);
+    --color-ui-card: var(--color-white);
+
+    /* Text */
+    --color-ui-fg: var(--color-ui-base-800);
+    --color-ui-fg-muted: var(--color-ui-base-500);
+    --color-ui-fg-title: var(--color-ui-base-900);
+
+    /* Form */
+    --color-ui-form-bg: var(--color-white);
+    --color-ui-form-bg-alt: var(--color-ui-base-100);
+    --color-ui-form-bg-hvr: var(--color-ui-base-100);
+    --color-ui-form-bg-act: var(--color-ui-base-200);
+
+    --color-ui-form-bd: var(--color-ui-bd);
+    --color-ui-form-bd-hvr: var(--color-ui-base-300);
+    --color-ui-form-bd-fcs: var(--color-ui-fg-muted);
+
+    /* Accent */
+    --color-ui-accent-fg: var(--color-ui-accent-600);
+
+    --color-ui-accent-bg: var(--color-ui-accent-600);
+    --color-ui-accent-bg-hvr: var(--color-ui-accent-700);
+    --color-ui-accent-bg-act: var(--color-ui-accent-800);
+
+    --color-ui-accent-bd: var(--color-ui-accent-700);
+    --color-ui-accent-bd-hvr: var(--color-ui-accent-800);
+    --color-ui-accent-bd-act: var(--color-ui-accent-800);
+
+    /* Destructive */
+    --color-ui-destructive-fg: var(--color-ui-destructive-700);
+
+    --color-ui-destructive-bd: var(--color-ui-destructive-700);
+    --color-ui-destructive-bd-hvr: var(--color-ui-destructive-800);
+    --color-ui-destructive-bd-act: var(--color-ui-destructive-800);
+
+    --color-ui-destructive-bg: var(--color-ui-destructive-600);
+    --color-ui-destructive-bg-hvr: var(--color-ui-destructive-700);
+    --color-ui-destructive-bg-act: var(--color-ui-destructive-800);
+
+    /* Success */
+    --color-ui-success-fg: var(--color-ui-success-600);
+    --color-ui-success-bg: var(--color-ui-success-600);
+    --color-ui-success-bg-hvr: var(--color-ui-success-700);
+    --color-ui-success-bg-act: var(--color-ui-success-800);
+
+    --animate-slide-up: slide-up 50ms ease-out;
+    --animate-slide-down: slide-down 50ms ease-out;
+
+    @keyframes slide-up {
+      from {
+        height: var(--radix-collapsible-content-height);
+      }
+      to {
+        height: 0;
+      }
+    }
+
+    @keyframes slide-down {
+      from {
+        height: 0;
+      }
+      to {
+        height: var(--radix-collapsible-content-height);
+      }
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --color-ui-bg: var(--color-ui-base-950);
+  --color-ui-bd: var(--color-ui-base-800);
+  --color-ui-card: var(--color-ui-base-900);
+
+  /* Text */
+  --color-ui-fg: var(--color-ui-base-200);
+  --color-ui-fg-muted: var(--color-ui-base-400);
+  --color-ui-fg-title: var(--color-ui-base-50);
+
+  /* Form */
+  --color-ui-form-bg: var(--color-ui-base-900);
+  --color-ui-form-bg-alt: var(--color-ui-base-800);
+  --color-ui-form-bg-hvr: var(--color-ui-base-800);
+  --color-ui-form-bg-act: var(--color-ui-base-700);
+
+  --color-ui-form-bd: var(--color-ui-bd);
+  --color-ui-form-bd-hvr: var(--color-ui-base-700);
+  --color-ui-form-bd-fcs: var(--color-ui-fg-muted);
+
+  /* Accent */
+  --color-ui-accent-fg: var(--color-ui-accent-400);
+
+  --color-ui-accent-bg: var(--color-ui-accent-600);
+  --color-ui-accent-bg-hvr: var(--color-ui-accent-700);
+  --color-ui-accent-bg-act: var(--color-ui-accent-800);
+
+  --color-ui-accent-bd: var(--color-ui-accent-700);
+  --color-ui-accent-bd-hvr: var(--color-ui-accent-800);
+  --color-ui-accent-bd-act: var(--color-ui-accent-900);
+
+  /* Success */
+  --color-ui-success-fg: var(--color-ui-success-400);
+
+  --color-ui-success-bg: var(--color-ui-success-700);
+  --color-ui-success-bg-hvr: var(--color-ui-success-800);
+  --color-ui-success-bg-act: var(--color-ui-success-900);
+
+  /* Destructive */
+  --color-ui-destructive-fg: var(--color-ui-destructive-400);
+
+  --color-ui-destructive-bg: var(--color-ui-destructive-600);
+  --color-ui-destructive-bg-hvr: var(--color-ui-destructive-700);
+  --color-ui-destructive-bg-act: var(--color-ui-destructive-800);
+
+  --color-ui-destructive-bd: var(--color-ui-destructive-700);
+  --color-ui-destructive-bd-hvr: var(--color-ui-destructive-800);
+  --color-ui-destructive-bd-act: var(--color-ui-destructive-900);
+}
+
+@layer base {
+  html {
+    overflow: hidden;
+
+    body {
+      min-width: 320px;
+      margin: 0;
+
+      /** Prevent Overscroll */
+      height: 100dvh;
+      overflow: auto;
+      overscroll-behavior: none;
+
+      /** Set Base Font Config */
+      font-size: var(--text-base);
+
+      /** Set Base Colour Config */
+      color: var(--color-ui-fg);
+      background: var(--color-ui-bg);
+
+      /** Set Heading Presets */
+      h1,
+      h2,
+      h3,
+      h4 {
+        color: var(--color-ui-fg-title);
+      }
+    }
+
+    /** CSS Resets - Box Sizing Model */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    /** CSS Resets - Sensible Font Defaults */
+    input,
+    button,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    /** CSS Resets - Create Stacking Context */
+    #root,
+    #__next {
+      isolation: isolate;
+    }
+  }
+}

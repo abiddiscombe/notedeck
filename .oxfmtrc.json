@@ -4,6 +4,6 @@
   "sortImports": true,
   "sortTailwindcss": {
     "functions": ["cva", "twJoin", "twMerge"],
-    "stylesheet": "./src/css/main.css"
+    "stylesheet": "./app/src/main.css"
   }
 }

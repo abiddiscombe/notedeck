@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@xyflow/react/style.css";
+@import "@notedeck/components/main";
+
+@source "../../components/src/**/*.{ts,tsx}";
+
+/**
+ * React Flow
+ */
+
+.react-flow__attribution {
+  @apply rounded-tl-lg border border-ui-bd bg-ui-card/40 px-2 py-1;
+}
