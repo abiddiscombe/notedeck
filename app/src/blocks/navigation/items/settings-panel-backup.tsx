@@ -3,7 +3,6 @@ import {
   Dialog,
   DialogContent,
   DialogOverlay,
-  DialogPortal,
   DialogTitle,
 } from "@notedeck/components/core/dialog";
 import { ToolGroup } from "@notedeck/components/core/tool-group";
@@ -121,32 +120,30 @@ export const SettingsPanelBackup = ({ closeHostDialog }: { closeHostDialog: () =
 
       {backupResult.status === "ready" && (
         <Dialog open onOpenChange={(open) => !open && clear()}>
-          <DialogPortal>
-            <DialogOverlay />
-            <DialogContent align="center" className="min-w-lg">
-              <DialogTitle asChild>
-                <Typography variant="h2" className="mb-4">
-                  Confirm Restore
-                </Typography>
-              </DialogTitle>
-              <div className="dark:text-base-200 mb-4 overflow-hidden rounded bg-ui-base-100 px-4 py-2 font-mono text-xs text-ellipsis text-ui-fg">
-                {filesContent[0].name}
-              </div>
-              <Typography>
-                The provided backup file contains {backupResult.data.content.notes.length} note
-                {backupResult.data.content.notes.length === 1 ? "" : "s"}.
+          <DialogOverlay />
+          <DialogContent align="center" className="min-w-lg">
+            <DialogTitle asChild>
+              <Typography variant="h2" className="mb-4">
+                Confirm Restore
               </Typography>
-              <Typography className="mb-6">
-                Restoring this backup will erase all existing notes.
-              </Typography>
-              <ToolGroup>
-                <Button icon={PackageCheckIcon} variant="primary" onClick={handleRestoreBackupFile}>
-                  Restore Notes
-                </Button>
-                <Button onClick={clear}>Cancel</Button>
-              </ToolGroup>
-            </DialogContent>
-          </DialogPortal>
+            </DialogTitle>
+            <div className="dark:text-base-200 mb-4 overflow-hidden rounded bg-ui-base-100 px-4 py-2 font-mono text-xs text-ellipsis text-ui-fg">
+              {filesContent[0].name}
+            </div>
+            <Typography>
+              The provided backup file contains {backupResult.data.content.notes.length} item
+              {backupResult.data.content.notes.length === 1 ? "" : "s"}.
+            </Typography>
+            <Typography className="mb-6">
+              Restoring this backup will erase all existing notes.
+            </Typography>
+            <ToolGroup>
+              <Button icon={PackageCheckIcon} variant="primary" onClick={handleRestoreBackupFile}>
+                Restore Notes
+              </Button>
+              <Button onClick={clear}>Cancel</Button>
+            </ToolGroup>
+          </DialogContent>
         </Dialog>
       )}
     </>

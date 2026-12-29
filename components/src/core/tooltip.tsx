@@ -13,14 +13,6 @@ import { commonStylesCard } from "#common.js";
 export const Tooltip = _Tooltip.Root;
 
 /**
- * @name TooltipPortal
- *
- * Portal for rendering tooltip content outside its DOM position.
- */
-
-export const TooltipPortal = _Tooltip.Portal;
-
-/**
  * @name TooltipTrigger
  *
  * Element that activates its parent tooltip.
@@ -47,13 +39,15 @@ export const TooltipContent = ({
   ...p
 }: React.ComponentProps<typeof _Tooltip.Content>) => {
   return (
-    <_Tooltip.Content
-      {...{ sideOffset: 10, ...p }}
-      className={twMerge(
-        commonStylesCard({ shadow: true }),
-        "w-max animate-in px-2 py-1 text-center text-sm text-ui-fg fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
-        className,
-      )}
-    />
+    <_Tooltip.Portal>
+      <_Tooltip.Content
+        {...{ sideOffset: 10, ...p }}
+        className={twMerge(
+          commonStylesCard({ shadow: true }),
+          "w-max animate-in px-2 py-1 text-center text-sm text-ui-fg fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
+          className,
+        )}
+      />
+    </_Tooltip.Portal>
   );
 };

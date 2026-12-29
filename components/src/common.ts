@@ -55,7 +55,7 @@ export const commonStylesSpinner = cva(
 );
 
 export const commonStylesButton = cva(
-  "flex shrink-0 items-center rounded-ui-form border text-nowrap select-none hover:duration-100",
+  "flex shrink-0 items-center rounded-ui-form border text-nowrap select-none",
   {
     variants: {
       size: {

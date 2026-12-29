@@ -51,11 +51,11 @@ export const CanvasNote = (p: NodeProps<NoteNode>) => {
   const theme = noteThemes({ ghost: p.data.content.ghost, color: noteColor });
 
   return (
-    <article className={twJoin(theme, "group overflow-hidden rounded-lg")}>
+    <article className={twJoin(theme, "group rounded-lg")}>
       <label className="sr-only" htmlFor={textareaId}>
         Note Content
       </label>
-      <div className="flex items-center gap-1 p-1">
+      <div className="flex items-center gap-1 rounded-t-lg p-1">
         <button
           aria-label="Reposition Note"
           onMouseDown={() => handleBringForwards()}

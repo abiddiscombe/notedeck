@@ -3,7 +3,6 @@ import {
   Dialog,
   DialogContent,
   DialogOverlay,
-  DialogPortal,
   DialogTitle,
   DialogTrigger,
 } from "@notedeck/components/core/dialog";
@@ -15,6 +14,8 @@ import { TrashIcon } from "lucide-react";
 import { useState } from "react";
 
 import { canvasServices } from "#/data/services-canvas";
+
+const label = "Clear Canvas";
 
 export const DeleteAll = () => {
   const [showModal, setShowModal] = useState(false);
@@ -32,42 +33,36 @@ export const DeleteAll = () => {
         <Tooltip>
           <TooltipTrigger asChild>
             <DialogTrigger asChild>
-              <Button
-                variant="ghost"
-                icon={TrashIcon}
-                disabled={!hasNotes}
-                aria-label="Clear Canvas"
-              />
+              <Button variant="ghost" icon={TrashIcon} disabled={!hasNotes} aria-label={label} />
             </DialogTrigger>
           </TooltipTrigger>
-          <TooltipContent align="end">Clear Canvas</TooltipContent>
+          <TooltipContent align="center">{label}</TooltipContent>
         </Tooltip>
-        <DialogPortal>
-          <DialogOverlay onClick={() => setShowModal(false)} />
-          <DialogContent align="center">
-            <DialogTitle asChild>
-              <Typography className="mb-2" variant="h2">
-                Clear Canvas?
-              </Typography>
-            </DialogTitle>
-            <Typography className="mb-6">
-              Are you sure you wish to clear the canvas? This action cannot be undone.
+        <DialogOverlay onClick={() => setShowModal(false)} />
+        <DialogContent align="center">
+          <DialogTitle asChild>
+            <Typography className="mb-2" variant="h2">
+              {label}
             </Typography>
-            <Toolset>
-              <Button
-                icon={TrashIcon}
-                variant="primary"
-                destructive
-                onClick={() => handleDeleteNotes()}
-              >
-                Delete
-              </Button>
-              <Button variant="ghost" onClick={() => setShowModal(false)}>
-                Cancel
-              </Button>
-            </Toolset>
-          </DialogContent>
-        </DialogPortal>
+          </DialogTitle>
+          <Typography>Are you sure you want to remove all exisiting notes?</Typography>
+          <Typography className="mb-6">
+            This can't be undone. Consider creating a backup first.
+          </Typography>
+          <Toolset>
+            <Button
+              icon={TrashIcon}
+              variant="primary"
+              destructive
+              onClick={() => handleDeleteNotes()}
+            >
+              {label}
+            </Button>
+            <Button variant="ghost" onClick={() => setShowModal(false)}>
+              Cancel
+            </Button>
+          </Toolset>
+        </DialogContent>
       </Dialog>
     </>
   );

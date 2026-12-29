@@ -1,6 +1,11 @@
 import { Button } from "@notedeck/components/core/button";
 import { Icon } from "@notedeck/components/core/icon";
-import { Popover, PopoverContent, PopoverTrigger } from "@notedeck/components/core/popover";
+import {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverTrigger,
+} from "@notedeck/components/core/popover";
 import { useReactFlow } from "@xyflow/react";
 import { CheckIcon, CodeIcon, CopyIcon, EllipsisIcon, GhostIcon, TrashIcon } from "lucide-react";
 
@@ -91,30 +96,26 @@ export const CanvasNoteMenu = (
           onClick={p.handleBringForwards}
         />
       </PopoverTrigger>
-      <PopoverContent
-        align="end"
-        alignOffset={6}
-        sideOffset={6}
-        className="flex min-w-46 flex-col p-1"
-      >
+      <PopoverContent align="end" className="flex min-w-46 flex-col p-1">
         {menuItems.map((menuItem) => (
-          <Button
-            key={menuItem.label}
-            icon={menuItem.icon}
-            variant="ghost"
-            width="full"
-            destructive={menuItem.isDestructive}
-            onClick={menuItem.action}
-          >
-            <>
-              <span className="mr-auto">{menuItem.label}</span>
-              {menuItem.isActive && (
-                <Icon>
-                  <CheckIcon className="text-ui-accent-fg" />
-                </Icon>
-              )}
-            </>
-          </Button>
+          <PopoverClose asChild key={menuItem.label}>
+            <Button
+              icon={menuItem.icon}
+              variant="ghost"
+              width="full"
+              destructive={menuItem.isDestructive}
+              onClick={menuItem.action}
+            >
+              <>
+                <span className="mr-auto">{menuItem.label}</span>
+                {menuItem.isActive && (
+                  <Icon>
+                    <CheckIcon className="text-ui-accent-fg" />
+                  </Icon>
+                )}
+              </>
+            </Button>
+          </PopoverClose>
         ))}
       </PopoverContent>
     </Popover>
