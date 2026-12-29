@@ -1,3 +1,7 @@
+packages:
+  - app
+  - components
+
 allowBuilds:
   workerd: false
   esbuild: true

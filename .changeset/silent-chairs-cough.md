@@ -1,5 +1,5 @@
 ---
-notedeck: minor
+"@notedeck/app": minor
 ---
 
-Updates IndexedDB models and adds support for "ghost" (transparent) notes.
+Update IndexedDB models and add support for "ghost" (transparent) notes.

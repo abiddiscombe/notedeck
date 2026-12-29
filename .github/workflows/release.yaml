@@ -42,9 +42,9 @@ jobs:
             exit 0
           fi
 
-          PREV=$(node -p "require('./package.json').version")
+          PREV=$(node -p "require('./app/package.json').version")
           pnpm changeset version
-          NEXT=$(node -p "require('./package.json').version")
+          NEXT=$(node -p "require('./app/package.json').version")
 
           if [ "$PREV" = "$NEXT" ]; then
             echo "::notice::Changesets did not bump the version. Nothing released or deployed."
@@ -64,7 +64,7 @@ jobs:
       - name: "Deploy - Cloudflare Workers"
         if: ${{ inputs.deploy_only || steps.release.outputs.semver != '' }}
         run: |
-          VERSION=$(node -p "require('./package.json').version")
+          VERSION=$(node -p "require('./app/package.json').version")
 
           if [ "$DEPLOY_ONLY" = "true" ]; then
             TAG="v${VERSION}-r${GITHUB_RUN_NUMBER}"
@@ -74,7 +74,7 @@ jobs:
             MESSAGE="Release v${VERSION}"
           fi
 
-          pnpm exec cf deploy dist --tag "$TAG" --message "$MESSAGE"
+          pnpm --filter @notedeck/app exec cf deploy dist --tag "$TAG" --message "$MESSAGE"
         env:
           DEPLOY_ONLY: ${{ inputs.deploy_only }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

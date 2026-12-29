@@ -13,6 +13,7 @@ NoteDeck is a sticky notes board that works offline. Your notes are saved in you
 - Installable as a Progressive Web App for offline / native use.
 - Provides resizable "sticky notes" with support for multiple themes.
 
-## Development Guide
+## Development
 
-Refer to [README-development.md](README-development.md) for details.
+- [CHANGELOG.md](./app/CHANGELOG.md)
+- For development practices: [README-development.md](README-development.md).
