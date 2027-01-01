@@ -16,7 +16,7 @@ type CanvasNoteUpdate = {
 const toPublicNoteModel = (record: DatabaseCanvasNoteModel): CanvasNoteModel => ({
   id: record.id,
   content: {
-    type: record.contentType,
+    size: record.contentSize,
     color: record.contentColor,
     prose: record.contentProse,
     ghost: record.contentGhost,
@@ -26,7 +26,6 @@ const toPublicNoteModel = (record: DatabaseCanvasNoteModel): CanvasNoteModel => 
     y: record.posY,
     z: record.posZ,
     width: record.posW,
-    height: record.posH,
   },
 });
 
@@ -35,7 +34,7 @@ const toNoteDatabaseChanges = (
 ): Partial<Omit<DatabaseCanvasNoteModel, "id">> => {
   const changes: Partial<Omit<DatabaseCanvasNoteModel, "id">> = {};
 
-  if (updates.content?.type !== undefined) changes.contentType = updates.content.type;
+  if (updates.content?.size !== undefined) changes.contentSize = updates.content.size;
   if (updates.content?.color !== undefined) changes.contentColor = updates.content.color;
   if (updates.content?.prose !== undefined) changes.contentProse = updates.content.prose;
   if (updates.content?.ghost !== undefined) changes.contentGhost = updates.content.ghost;
@@ -44,7 +43,6 @@ const toNoteDatabaseChanges = (
   if (updates.position?.y !== undefined) changes.posY = updates.position.y;
   if (updates.position?.z !== undefined) changes.posZ = updates.position.z;
   if (updates.position?.width !== undefined) changes.posW = updates.position.width;
-  if (updates.position?.height !== undefined) changes.posH = updates.position.height;
 
   return changes;
 };
@@ -55,8 +53,7 @@ const toNoteDatabaseModel = (note: CanvasNoteModel | Omit<CanvasNoteModel, "id">
     posY: note.position.y,
     posZ: note.position.z,
     posW: note.position.width,
-    posH: note.position.height,
-    contentType: note.content.type,
+    contentSize: note.content.size,
     contentColor: note.content.color,
     contentProse: note.content.prose,
     contentGhost: note.content.ghost,
@@ -78,7 +75,6 @@ const _createNote = async (args: CanvasNoteCreateInput) => {
       y: args.position.y,
       z: args.position.z ?? lastIndex + 1,
       width: args.position.width ?? 400,
-      height: args.position.height ?? 200,
     },
   };
 
