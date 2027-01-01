@@ -120,16 +120,20 @@ export const noteThemes = cva("", {
       ghost: true,
       color: "neutral",
       className: [
-        "[&>textarea]:text-ui-base-800",
-        "hover:[&>textarea]:text-ui-base-800",
-        "hover:bg-ui-base-200/70",
-        "hover:[&>nav]:bg-ui-base-300/50",
+        "[&>div]:text-ui-base-800 [&>div]:dark:text-ui-base-400",
+        "hover:[&>div]:text-ui-base-800 hover:[&>div]:dark:text-ui-base-200",
+        "hover:bg-ui-base-200/70 hover:dark:bg-ui-base-950/50",
+        "hover:[&>nav]:bg-ui-base-300/50 hover:dark:[&>nav]:bg-ui-base-950",
       ],
     },
     {
       ghost: false,
       color: "neutral",
-      className: ["text-ui-base-800", "bg-ui-base-200/70", "[&>nav]:bg-ui-base-300/50"],
+      className: [
+        "text-ui-base-800 dark:text-ui-base-100",
+        "bg-ui-base-200/70 dark:bg-ui-base-700/50",
+        "[&>nav]:bg-ui-base-300/50 dark:[&>nav]:bg-ui-base-600/50",
+      ],
     },
   ],
 });
