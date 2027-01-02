@@ -37,7 +37,7 @@ const classesTypography = cva("", {
     {
       noSize: false,
       variant: "h3",
-      className: "text-lg",
+      className: "text-base",
     },
   ],
 });
