@@ -256,7 +256,7 @@ const extensions = [
 const editorClasses = twJoin(
   // Layout
   "[&_.cm-editor]:h-auto! [&_.cm-scroller]:h-auto! [&_.cm-scroller]:overflow-visible!",
-  "[&_.cm-content]:p-0! [&_.cm-line]:px-0!",
+  "[&_.cm-content]:min-h-32! [&_.cm-content]:p-2! [&_.cm-line]:px-0!",
   // Typography: monospace only
   "[&_.cm-scroller]:font-mono! [&_.cm-scroller]:[line-height:inherit]!",
   // Colour: text inherits from the note theme; override with e.g. [&_.cm-content]:text-ui-fg-muted
@@ -424,7 +424,7 @@ export const CanvasNoteProse = ({ data, handleBringForwards }: CanvasNoteProsePr
       style={{ width }}
       className={twJoin(
         "relative isolate",
-        "nodrag nowheel min-h-[2.6em] min-w-[16em] cursor-text py-1 pr-3 pl-2",
+        "nodrag nowheel min-h-32 min-w-[16em] cursor-text",
         "overflow-visible **:overscroll-none!",
         data.content.size == 0 && "text-sm!",
         data.content.size == 1 && "**:text-base!",
@@ -442,12 +442,15 @@ export const CanvasNoteProse = ({ data, handleBringForwards }: CanvasNoteProsePr
         onPointerCancel={finishWidthResize}
         onKeyDown={handleResizeKeyDown}
         className={twJoin(
-          "nodrag absolute inset-y-0 right-0 z-10 w-3 cursor-ew-resize touch-none rounded",
+          "nodrag absolute inset-y-0 right-0 z-10 w-2 cursor-ew-resize touch-none rounded",
           "opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-ui-accent-fg",
           isResizing && "opacity-100",
         )}
       >
-        <span aria-hidden className="absolute inset-y-1 left-1/2 w-px bg-current/30" />
+        <span
+          aria-hidden
+          className="absolute inset-y-1 left-1/2 w-px border-r border-dashed border-r-current/50"
+        />
       </button>
     </div>
   );

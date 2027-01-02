@@ -89,9 +89,8 @@ export const SettingsPanel = () => {
               background.
             </Typography>
             <Typography>
-              Format text with keyboard shortcuts:{" "}
-              <KeyboardShortcut chars={[shortcutModifier, "B"]} /> for bold,{" "}
-              <KeyboardShortcut chars={[shortcutModifier, "I"]} /> for italic, and{" "}
+              Format text with your keyboard: <KeyboardShortcut chars={[shortcutModifier, "B"]} />{" "}
+              for bold, <KeyboardShortcut chars={[shortcutModifier, "I"]} /> for italic, and{" "}
               <KeyboardShortcut chars={[shortcutModifier, "U"]} /> for underline.
             </Typography>
           </section>

@@ -112,31 +112,26 @@ export const CanvasNoteMenu = (
             const isSelected = p.data.content.color === color.key;
 
             return (
-              <PopoverClose asChild key={color.key}>
-                <Button
-                  key={color.key}
-                  size="sm"
-                  variant="ghost"
-                  aria-pressed={isSelected}
-                  className="p-1"
-                  onClick={() => {
-                    void canvasServices.note.update(p.data.id, {
-                      content: { color: color.key },
-                    });
-                  }}
-                >
-                  <div
-                    aria-hidden="true"
-                    className={twJoin("size-3.5 shrink-0 rounded", color.demo)}
-                  >
-                    {isSelected && (
-                      <Icon size="sm" aria-hidden className="m-px text-white *:stroke-3">
-                        <CheckIcon />
-                      </Icon>
-                    )}
-                  </div>
-                </Button>
-              </PopoverClose>
+              <Button
+                key={color.key}
+                size="sm"
+                variant="ghost"
+                aria-pressed={isSelected}
+                className="p-1"
+                onClick={() => {
+                  void canvasServices.note.update(p.data.id, {
+                    content: { color: color.key },
+                  });
+                }}
+              >
+                <div aria-hidden="true" className={twJoin("size-3.5 shrink-0 rounded", color.demo)}>
+                  {isSelected && (
+                    <Icon size="sm" aria-hidden className="m-px text-white *:stroke-3">
+                      <CheckIcon />
+                    </Icon>
+                  )}
+                </div>
+              </Button>
             );
           })}
         </div>
