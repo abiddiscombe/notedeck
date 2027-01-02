@@ -23,6 +23,9 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 const isNumber = (value: unknown): value is number =>
   typeof value === "number" && Number.isFinite(value);
 
+const isNoteSize = (value: unknown): value is CanvasNoteModel["content"]["size"] =>
+  isNumber(value) && Number.isInteger(value) && value >= 0 && value <= 3;
+
 const isNoteId = (value: unknown): value is IndexableType =>
   typeof value === "string" || isNumber(value);
 
@@ -36,6 +39,37 @@ const toPublicNote = (value: unknown): CanvasNoteModel => {
     throw invalidNoteError();
   }
 
+  const content = value.content;
+  const position = value.position;
+  if (
+    isRecord(content) &&
+    isNoteSize(content.size) &&
+    typeof content.color === "string" &&
+    typeof content.prose === "string" &&
+    typeof content.ghost === "boolean" &&
+    isRecord(position) &&
+    isNumber(position.x) &&
+    isNumber(position.y) &&
+    isNumber(position.z) &&
+    isNumber(position.width)
+  ) {
+    return {
+      id: value.id,
+      content: {
+        size: content.size,
+        color: content.color,
+        prose: content.prose,
+        ghost: content.ghost,
+      },
+      position: {
+        x: position.x,
+        y: position.y,
+        z: position.z,
+        width: position.width,
+      },
+    };
+  }
+
   if (
     typeof value.contentColor === "string" &&
     typeof value.contentProse === "string" &&
@@ -44,13 +78,12 @@ const toPublicNote = (value: unknown): CanvasNoteModel => {
     isNumber(value.posX) &&
     isNumber(value.posY) &&
     isNumber(value.posZ) &&
-    isNumber(value.posW) &&
-    isNumber(value.posH)
+    isNumber(value.posW)
   ) {
     return {
       id: value.id,
       content: {
-        type: value.contentType,
+        size: 1,
         color: value.contentColor,
         prose: value.contentProse,
         ghost: value.contentGhost,
@@ -60,13 +93,10 @@ const toPublicNote = (value: unknown): CanvasNoteModel => {
         y: value.posY,
         z: value.posZ,
         width: value.posW,
-        height: value.posH,
       },
     };
   }
 
-  const content = value.content;
-  const position = value.position;
   if (
     isRecord(content) &&
     typeof content.color === "string" &&
@@ -77,13 +107,12 @@ const toPublicNote = (value: unknown): CanvasNoteModel => {
     isNumber(position.x) &&
     isNumber(position.y) &&
     isNumber(position.z) &&
-    isNumber(position.width) &&
-    isNumber(position.height)
+    isNumber(position.width)
   ) {
     return {
       id: value.id,
       content: {
-        type: content.type,
+        size: 1,
         color: content.color,
         prose: content.prose,
         ghost: content.ghost,
@@ -93,7 +122,6 @@ const toPublicNote = (value: unknown): CanvasNoteModel => {
         y: position.y,
         z: position.z,
         width: position.width,
-        height: position.height,
       },
     };
   }
@@ -106,13 +134,12 @@ const toPublicNote = (value: unknown): CanvasNoteModel => {
     isNumber(value.posX) &&
     isNumber(value.posY) &&
     isNumber(value.posZ) &&
-    isNumber(value.posW) &&
-    isNumber(value.posH)
+    isNumber(value.posW)
   ) {
     return {
       id: value.id,
       content: {
-        type: value.isMonospace ? "mono" : "sans",
+        size: 1,
         color: value.theme,
         prose: legacyContent,
         ghost: false,
@@ -122,7 +149,6 @@ const toPublicNote = (value: unknown): CanvasNoteModel => {
         y: value.posY,
         z: value.posZ,
         width: value.posW,
-        height: value.posH,
       },
     };
   }
@@ -136,15 +162,14 @@ const toPublicNote = (value: unknown): CanvasNoteModel => {
     isNumber(position.x) &&
     isNumber(position.y) &&
     isNumber(position.z) &&
-    isNumber(position.width) &&
-    isNumber(position.height)
+    isNumber(position.width)
   ) {
     return {
       id: value.id,
       content: {
         color: value.theme,
         prose: legacyContent.prose,
-        type: legacyContent.monospace ? "mono" : "sans",
+        size: 1,
         ghost: false,
       },
       position: {
@@ -152,7 +177,6 @@ const toPublicNote = (value: unknown): CanvasNoteModel => {
         y: position.y,
         z: position.z,
         width: position.width,
-        height: position.height,
       },
     };
   }

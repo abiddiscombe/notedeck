@@ -11,26 +11,22 @@ export const AddNote = () => {
   const { screenToFlowPosition } = useReactFlow();
 
   const createNewNote = () => {
-    const size = {
-      width: 400,
-      height: 200,
-    };
+    const width = 400;
+    const estimatedHeight = 80;
 
-    const center = screenToFlowPosition({
-      x: window.innerWidth / 2 - size.width / 2,
-      y: window.innerHeight / 2 - size.height / 2,
-    });
+    const center = screenToFlowPosition({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
 
     void canvasServices.note.create({
       content: {
-        type: "sans",
+        size: 1,
         color: "yellow",
         prose: "",
         ghost: false,
       },
       position: {
-        ...size,
-        ...center,
+        x: center.x - width / 2,
+        y: center.y - estimatedHeight / 2,
+        width,
       },
     });
   };

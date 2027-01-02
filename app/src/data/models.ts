@@ -9,7 +9,7 @@ export interface SettingsModel {
 export interface CanvasNoteModel {
   id: IndexableType;
   content: {
-    type: "sans" | "mono";
+    size: 0 | 1 | 2 | 3;
     color: string;
     prose: string;
     ghost: boolean;
@@ -19,7 +19,6 @@ export interface CanvasNoteModel {
     y: number;
     z: number;
     width: number;
-    height: number;
   };
 }
 
@@ -35,8 +34,7 @@ export interface DatabaseCanvasNoteModel {
   posY: number;
   posZ: number;
   posW: number;
-  posH: number;
-  contentType: CanvasNoteModel["content"]["type"];
+  contentSize: CanvasNoteModel["content"]["size"];
   contentColor: string;
   contentProse: string;
   contentGhost: boolean;

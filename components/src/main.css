@@ -199,6 +199,7 @@
 @layer base {
   html {
     overflow: hidden;
+    overscroll-behavior: none;
 
     body {
       min-width: 320px;
@@ -230,6 +231,7 @@
     *::before,
     *::after {
       box-sizing: border-box;
+      overscroll-behavior: none;
     }
 
     /** CSS Resets - Sensible Font Defaults */

@@ -58,16 +58,18 @@ export class MySubClassedDexie extends Dexie {
         notes: null,
         settings: "++id, &key, value",
         canvasNotes:
-          "++id, posX, posY, posZ, posH, posW, contentColor, contentType, contentGhost, contentProse",
+          "++id, posX, posY, posZ, posW, contentSize, contentColor, contentGhost, contentProse",
       })
       .upgrade((transaction) =>
         transaction
           .table("notes")
           .toCollection()
           .modify((note) => {
+            note.contentSize = 1;
             note.contentColor = note.theme;
             note.contentProse = note.content;
-            note.contentType = note.isMonospace ? "mono" : "sans";
+
+            delete note.posH;
             delete note.theme;
             delete note.content;
             delete note.isMonospace;
