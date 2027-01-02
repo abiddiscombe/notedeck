@@ -80,6 +80,7 @@ export const Canvas = () => {
         nodeTypes={nodeTypes}
         onNodesChange={onNodesChange}
         onNodeDragStop={handleNodeDragStop}
+        zoomOnPinch={false}
         nodeExtent={flowBounds}
         translateExtent={viewBounds}
         maxZoom={1}

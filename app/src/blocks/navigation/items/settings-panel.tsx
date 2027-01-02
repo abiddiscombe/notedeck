@@ -23,6 +23,7 @@ const shortcutModifier = isMacOs ? "Cmd" : "Ctrl";
 
 export const SettingsPanel = () => {
   const [showDialog, setShowDialog] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   const handleCloseDialog = () => {
     setShowDialog(false);
@@ -40,9 +41,16 @@ export const SettingsPanel = () => {
           <TooltipContent align="end">{label}</TooltipContent>
         </Tooltip>
         <DialogOverlay />
-        <DialogContent align="right" className="flex min-h-0 flex-col overflow-auto p-0">
-          <div className="border-b border-b-ui-bd px-5 py-4.5">
-            <div className="mb-6 flex items-center gap-3">
+        <DialogContent
+          align="right"
+          className="flex min-h-0 flex-col overflow-auto p-0"
+          onScroll={(event) => setIsScrolled(event.currentTarget.scrollTop > 0)}
+        >
+          <div
+            data-scrolled={isScrolled}
+            className="sticky top-0 z-10 bg-ui-bg px-5 py-4.5 data-[scrolled=true]:shadow-md"
+          >
+            <div className="flex items-center gap-3">
               <DialogTitle asChild>
                 <Typography variant="h2">{label}</Typography>
               </DialogTitle>
@@ -54,6 +62,8 @@ export const SettingsPanel = () => {
                 icon={XIcon}
               />
             </div>
+          </div>
+          <div className="border-b border-b-ui-bd px-5 pt-1.5 pb-4.5">
             <Typography className="mb-8">
               NoteDeck is a free sticky notes board that works offline. Your notes are saved in your
               browser and never leave your device.
