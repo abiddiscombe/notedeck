@@ -3,7 +3,13 @@ import { cva } from "class-variance-authority";
 export const noteThemes = cva("", {
   variants: {
     ghost: {
-      true: "hover:backdrop-blur-sm not-hover:[&>nav>button]:opacity-0",
+      true: [
+        "hover:backdrop-blur-sm not-hover:[&>div:first-child>button:not(:focus-visible)]:opacity-0",
+        "transition-[background-color,backdrop-filter] duration-0 not-hover:delay-0 hover:delay-500",
+        "[&>div:first-child]:transition-colors [&>div:first-child]:duration-0 not-hover:[&>div:first-child]:delay-0 hover:[&>div:first-child]:delay-500",
+        "[&>div:last-child]:transition-colors [&>div:last-child]:duration-0 not-hover:[&>div:last-child]:delay-0 hover:[&>div:last-child]:delay-500",
+        "[&>div:first-child>button]:transition-opacity [&>div:first-child>button]:duration-0 not-hover:[&>div:first-child>button]:delay-0 hover:[&>div:first-child>button]:delay-500",
+      ],
       false:
         "shadow-lg backdrop-blur-sm transition-shadow duration-150 hover:shadow-md focus:shadow-md",
     },
@@ -25,10 +31,10 @@ export const noteThemes = cva("", {
       ghost: true,
       color: "blue",
       className: [
-        "[&>textarea]:text-sky-800 [&>textarea]:dark:text-sky-400",
-        "hover:[&>textarea]:text-sky-800 hover:[&>textarea]:dark:text-sky-200",
+        "[&>div:last-child]:text-sky-800 [&>div:last-child]:dark:text-sky-400",
+        "hover:[&>div:last-child]:text-sky-800 hover:[&>div:last-child]:dark:text-sky-200",
         "hover:bg-sky-200/70 hover:dark:bg-sky-950/50",
-        "hover:[&>nav]:bg-sky-300/50 hover:dark:[&>nav]:bg-sky-950",
+        "hover:[&>div:first-child]:bg-sky-300/50 hover:dark:[&>div:first-child]:bg-sky-950",
       ],
     },
     {
@@ -44,10 +50,10 @@ export const noteThemes = cva("", {
       ghost: true,
       color: "pink",
       className: [
-        "[&>textarea]:text-pink-800 [&>textarea]:dark:text-pink-400",
-        "hover:[&>textarea]:text-pink-800 hover:[&>textarea]:dark:text-pink-200",
+        "[&>div:last-child]:text-pink-800 [&>div:last-child]:dark:text-pink-400",
+        "hover:[&>div:last-child]:text-pink-800 hover:[&>div:last-child]:dark:text-pink-200",
         "hover:bg-pink-200/70 hover:dark:bg-pink-950/50",
-        "hover:[&>nav]:bg-pink-300/50 hover:dark:[&>nav]:bg-pink-950",
+        "hover:[&>div:first-child]:bg-pink-300/50 hover:dark:[&>div:first-child]:bg-pink-950",
       ],
     },
     {
@@ -63,10 +69,10 @@ export const noteThemes = cva("", {
       ghost: true,
       color: "green",
       className: [
-        "[&>textarea]:text-green-800 [&>textarea]:dark:text-green-400",
-        "hover:[&>textarea]:text-green-800 hover:[&>textarea]:dark:text-green-200",
+        "[&>div:last-child]:text-green-800 [&>div:last-child]:dark:text-green-400",
+        "hover:[&>div:last-child]:text-green-800 hover:[&>div:last-child]:dark:text-green-200",
         "hover:bg-green-200/70 hover:dark:bg-green-950/50",
-        "hover:[&>nav]:bg-green-300/50 hover:dark:[&>nav]:bg-green-950",
+        "hover:[&>div:first-child]:bg-green-300/50 hover:dark:[&>div:first-child]:bg-green-950",
       ],
     },
     {
@@ -82,10 +88,10 @@ export const noteThemes = cva("", {
       ghost: true,
       color: "yellow",
       className: [
-        "[&>textarea]:text-amber-800 [&>textarea]:dark:text-amber-400",
-        "hover:[&>textarea]:text-amber-800 hover:[&>textarea]:dark:text-amber-200",
+        "[&>div:last-child]:text-amber-800 [&>div:last-child]:dark:text-amber-400",
+        "hover:[&>div:last-child]:text-amber-800 hover:[&>div:last-child]:dark:text-amber-200",
         "hover:bg-amber-200/70 hover:dark:bg-amber-950/50",
-        "hover:[&>nav]:bg-amber-300/50 hover:dark:[&>nav]:bg-amber-950",
+        "hover:[&>div:first-child]:bg-amber-300/50 hover:dark:[&>div:first-child]:bg-amber-950",
       ],
     },
     {
@@ -101,10 +107,10 @@ export const noteThemes = cva("", {
       ghost: true,
       color: "purple",
       className: [
-        "[&>textarea]:text-purple-800 [&>textarea]:dark:text-purple-400",
-        "hover:[&>textarea]:text-purple-800 hover:[&>textarea]:dark:text-purple-200",
+        "[&>div:last-child]:text-purple-800 [&>div:last-child]:dark:text-purple-400",
+        "hover:[&>div:last-child]:text-purple-800 hover:[&>div:last-child]:dark:text-purple-200",
         "hover:bg-purple-200/70 hover:dark:bg-purple-950/50",
-        "hover:[&>nav]:bg-purple-300/50 hover:dark:[&>nav]:bg-purple-950",
+        "hover:[&>div:first-child]:bg-purple-300/50 hover:dark:[&>div:first-child]:bg-purple-950",
       ],
     },
     {
@@ -123,7 +129,7 @@ export const noteThemes = cva("", {
         "[&>div]:text-ui-base-800 [&>div]:dark:text-ui-base-400",
         "hover:[&>div]:text-ui-base-800 hover:[&>div]:dark:text-ui-base-200",
         "hover:bg-ui-base-200/70 hover:dark:bg-ui-base-950/50",
-        "hover:[&>nav]:bg-ui-base-300/50 hover:dark:[&>nav]:bg-ui-base-950",
+        "hover:[&>div:first-child]:bg-ui-base-300/50 hover:dark:[&>div:first-child]:bg-ui-base-950",
       ],
     },
     {

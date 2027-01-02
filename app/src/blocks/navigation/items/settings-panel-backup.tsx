@@ -102,12 +102,12 @@ export const SettingsPanelBackup = ({ closeHostDialog }: { closeHostDialog: () =
         </Button>
       </ToolGroup>
       {backupResult.status === "empty" && (
-        <Typography className="mt-4 text-sm text-orange-500">
+        <Typography role="alert" className="mt-4 text-sm text-orange-500">
           The selected backup file is empty. Please choose a different file.
         </Typography>
       )}
       {backupResult.status === "error" && (
-        <Typography className="mt-4 text-sm text-ui-destructive-fg">
+        <Typography role="alert" className="mt-4 text-sm text-ui-destructive-fg">
           Sorry, something went wrong whilst reading the backup file. It may be corrupted.
         </Typography>
       )}

@@ -45,7 +45,7 @@ export const DeleteAll = () => {
               {label}
             </Typography>
           </DialogTitle>
-          <Typography>Are you sure you want to remove all exisiting notes?</Typography>
+          <Typography>Are you sure you want to remove all existing notes?</Typography>
           <Typography className="mb-6">
             This can't be undone. Consider creating a backup first.
           </Typography>

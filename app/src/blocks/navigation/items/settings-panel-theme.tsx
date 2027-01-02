@@ -30,6 +30,7 @@ export const SettingsPanelTheme = () => {
         <Button
           key={theme.id}
           onClick={() => handleThemeChange(theme.id)}
+          aria-pressed={theme.id === activeTheme}
           className={twMerge(
             "h-fit max-h-fit flex-col items-center gap-1.5 px-2 py-3",
             theme.id === activeTheme && "border-ui-accent-fg! *:text-ui-accent-fg!",

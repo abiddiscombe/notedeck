@@ -16,6 +16,7 @@ import type { AsChildProps } from "../common-types";
 export const Button = ({
   icon: Icon,
   iconClassName,
+  type,
   size,
   width,
   variant,
@@ -47,6 +48,11 @@ export const Button = ({
     <Component
       {...{
         "aria-busy": working,
+        ...(asChild && type === undefined
+          ? {}
+          : {
+              type: type ?? "button",
+            }),
         ...(working || disabled
           ? {
               disabled: true,

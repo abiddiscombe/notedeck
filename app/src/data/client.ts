@@ -4,6 +4,10 @@ import type { DatabaseSettingsModel } from "./models";
 import type { DatabaseCanvasNoteModel } from "./models";
 
 export class MySubClassedDexie extends Dexie {
+  /**
+   * The settings table is unused but retained for future use.
+   */
+
   settings!: Table<DatabaseSettingsModel, IndexableType, Omit<DatabaseSettingsModel, "id">>;
   canvasNotes!: Table<DatabaseCanvasNoteModel, IndexableType, Omit<DatabaseCanvasNoteModel, "id">>;
 

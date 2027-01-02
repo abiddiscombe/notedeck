@@ -48,7 +48,9 @@ type CameraPosition = {
 const localStorageKey = "canvas:camera";
 
 const isCameraPosition = (value: unknown): value is CameraPosition => {
-  if (typeof value !== "object" || value === null) return false;
+  if (typeof value !== "object" || value === null) {
+    return false;
+  }
 
   return (
     "x" in value &&
@@ -111,6 +113,7 @@ export const Canvas = () => {
       const noteNodes: NoteNode[] = notes.map((note) => ({
         id: toNodeId(note.id),
         type: "note",
+        ariaLabel: `Note: ${note.content.prose.trim().slice(0, 100) || "empty"}`,
         position: { x: note.position.x, y: note.position.y },
         data: { ...note },
         dragHandle: ".handle",
@@ -145,7 +148,7 @@ export const Canvas = () => {
   };
 
   return (
-    <main ref={canvasRef} className="h-dvh bg-ui-bg">
+    <main ref={canvasRef} aria-label="Notes canvas" className="h-dvh bg-ui-bg">
       <ReactFlow
         onInit={(flow) => {
           const cameraPosition = getCameraPosition();

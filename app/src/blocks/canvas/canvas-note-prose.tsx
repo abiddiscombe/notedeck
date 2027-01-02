@@ -313,7 +313,10 @@ export const CanvasNoteProse = ({ data, handleBringForwards }: CanvasNoteProsePr
 
   const startWidthResize = (event: ReactPointerEvent<HTMLButtonElement>) => {
     const container = containerRef.current;
-    if (!container) return;
+
+    if (!container) {
+      return;
+    }
 
     event.preventDefault();
     event.stopPropagation();
@@ -331,7 +334,10 @@ export const CanvasNoteProse = ({ data, handleBringForwards }: CanvasNoteProsePr
 
   const updateWidthResize = (event: ReactPointerEvent<HTMLButtonElement>) => {
     const session = resizeSessionRef.current;
-    if (!session || session.pointerId !== event.pointerId) return;
+
+    if (!session || session.pointerId !== event.pointerId) {
+      return;
+    }
 
     const nextWidth = Math.max(
       session.minWidth,
@@ -342,7 +348,10 @@ export const CanvasNoteProse = ({ data, handleBringForwards }: CanvasNoteProsePr
 
   const finishWidthResize = (event: ReactPointerEvent<HTMLButtonElement>) => {
     const session = resizeSessionRef.current;
-    if (!session || session.pointerId !== event.pointerId) return;
+
+    if (!session || session.pointerId !== event.pointerId) {
+      return;
+    }
 
     event.preventDefault();
     event.stopPropagation();
@@ -360,13 +369,18 @@ export const CanvasNoteProse = ({ data, handleBringForwards }: CanvasNoteProsePr
   };
 
   const handleResizeKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
-    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
+      return;
+    }
 
     event.preventDefault();
     event.stopPropagation();
 
     const container = containerRef.current;
-    if (!container) return;
+
+    if (!container) {
+      return;
+    }
 
     const minWidth = Number.parseFloat(window.getComputedStyle(container).minWidth);
     const delta = (event.key === "ArrowRight" ? 10 : -10) / zoom;

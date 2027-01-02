@@ -34,15 +34,37 @@ const toNoteDatabaseChanges = (
 ): Partial<Omit<DatabaseCanvasNoteModel, "id">> => {
   const changes: Partial<Omit<DatabaseCanvasNoteModel, "id">> = {};
 
-  if (updates.content?.size !== undefined) changes.contentSize = updates.content.size;
-  if (updates.content?.color !== undefined) changes.contentColor = updates.content.color;
-  if (updates.content?.prose !== undefined) changes.contentProse = updates.content.prose;
-  if (updates.content?.ghost !== undefined) changes.contentGhost = updates.content.ghost;
+  if (updates.content?.size !== undefined) {
+    changes.contentSize = updates.content.size;
+  }
 
-  if (updates.position?.x !== undefined) changes.posX = updates.position.x;
-  if (updates.position?.y !== undefined) changes.posY = updates.position.y;
-  if (updates.position?.z !== undefined) changes.posZ = updates.position.z;
-  if (updates.position?.width !== undefined) changes.posW = updates.position.width;
+  if (updates.content?.color !== undefined) {
+    changes.contentColor = updates.content.color;
+  }
+
+  if (updates.content?.prose !== undefined) {
+    changes.contentProse = updates.content.prose;
+  }
+
+  if (updates.content?.ghost !== undefined) {
+    changes.contentGhost = updates.content.ghost;
+  }
+
+  if (updates.position?.x !== undefined) {
+    changes.posX = updates.position.x;
+  }
+
+  if (updates.position?.y !== undefined) {
+    changes.posY = updates.position.y;
+  }
+
+  if (updates.position?.z !== undefined) {
+    changes.posZ = updates.position.z;
+  }
+
+  if (updates.position?.width !== undefined) {
+    changes.posW = updates.position.width;
+  }
 
   return changes;
 };

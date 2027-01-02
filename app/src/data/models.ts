@@ -1,11 +1,5 @@
 import type { IndexableType } from "dexie";
 
-export interface SettingsModel {
-  id: IndexableType;
-  key: string;
-  value: string;
-}
-
 export interface CanvasNoteModel {
   id: IndexableType;
   content: {

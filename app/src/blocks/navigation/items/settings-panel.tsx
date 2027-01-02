@@ -65,8 +65,8 @@ export const SettingsPanel = () => {
           </div>
           <div className="border-b border-b-ui-bd px-5 pt-1.5 pb-4.5">
             <Typography className="mb-8">
-              NoteDeck is a free sticky notes board that works offline. Your notes are saved in your
-              browser and never leave your device.
+              NoteDeck is a "sticky notes" board for jotting down important things. Notes are stored
+              locally in your browser and never leave your device <span aria-hidden>:)</span>
             </Typography>
             <SettingsPanelTheme />
           </div>
@@ -97,7 +97,7 @@ export const SettingsPanel = () => {
           <section className="flex items-center justify-between gap-2 px-5 py-4.5">
             <Typography variant="muted">NoteDeck v{version}</Typography>
             <Button asChild size="sm">
-              <a href="https://github.com/abiddiscombe/notedeck" target="_blank">
+              <a href="https://github.com/abiddiscombe/notedeck" target="_blank" rel="noreferrer">
                 View Source
                 <Icon size="sm">
                   <ExternalLinkIcon />

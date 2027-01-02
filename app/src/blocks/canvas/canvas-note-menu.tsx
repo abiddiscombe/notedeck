@@ -48,7 +48,9 @@ export const CanvasNoteMenu = (
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      return;
+    }
 
     const handlePointerDown = (event: PointerEvent) => {
       const target = event.target;
@@ -117,6 +119,7 @@ export const CanvasNoteMenu = (
                 size="sm"
                 variant="ghost"
                 aria-pressed={isSelected}
+                aria-label={`${color.name} note color`}
                 className="p-1"
                 onClick={() => {
                   void canvasServices.note.update(p.data.id, {
